@@ -156,6 +156,19 @@
         height: 1.125rem;
     }
 
+    /* Smaller icons on the narrowest phones, so the whole dock fits */
+    @media (max-width: 359px) {
+        .dock-circle {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .dock-icon {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
     /* Separator line, drawn in the extra left padding of the first link out */
     .dock-separator::before {
         content: "";

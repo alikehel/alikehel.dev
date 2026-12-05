@@ -38,7 +38,10 @@ function DockLink({ item, separator = false }: { item: DockItem; separator?: boo
             data-active={item.active ? "" : undefined}
             className={cn(
                 "dock-item group relative flex h-full items-end",
-                separator ? "dock-separator pr-1 pl-3 md:pr-2 md:pl-5" : "px-1 md:px-2",
+                // Closer together on small phones, so the whole dock fits
+                separator
+                    ? "dock-separator pr-1 pl-3 max-[400px]:pr-0.5 max-[400px]:pl-2.5 md:pr-2 md:pl-5"
+                    : "px-1 max-[400px]:px-0.5 md:px-2",
             )}
         >
             <span className="dock-circle relative flex items-center justify-center rounded-full bg-neutral-800">
