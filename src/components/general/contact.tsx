@@ -31,7 +31,6 @@ const copy = {
     en: {
         name: resume.name,
         home: { href: "/", label: "Home" },
-        language: { href: contactPaths.ar, lang: "ar", label: "العربية" } as const,
         title: "Contact",
         description:
             "Have a project, a role, or an idea for a website or app? Send me a message and I'll get back to you soon.",
@@ -55,7 +54,6 @@ const copy = {
     ar: {
         name: "علي كحيل",
         home: { href: "/ar", label: "الرئيسية" },
-        language: { href: contactPaths.en, lang: "en", label: "English" } as const,
         title: "تواصل معي",
         description: "لديك مشروع، أو فرصة عمل، أو فكرة لموقع أو تطبيق؟ اكتب لي رسالة، وسأرد عليك في أقرب وقت.",
         fields: { name: "الاسم", contact: "البريد الإلكتروني أو رقم الهاتف", message: "الرسالة" },
@@ -112,7 +110,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 export function ContactPage({ lang }: { lang: Lang }) {
     const t = copy[lang];
     return (
-        <Page back={t.home} title={t.title} description={t.description} language={t.language} lang={lang}>
+        <Page back={t.home} title={t.title} description={t.description} lang={lang}>
             <form method="post" action="/api/contact" className="flex flex-col gap-5">
                 <input type="hidden" name="lang" value={lang} />
                 {/* A trap for bots, which fill in every field. People never see it. */}

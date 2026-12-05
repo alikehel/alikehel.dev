@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Card } from "@/components/general/card";
-import { LanguageLink } from "@/components/general/language-link";
 import { Skills } from "@/components/general/skills";
 import SparklesText from "@/components/ui/sparkles-text";
 import { TypewriterEffect } from "@/components/ui/typewriter-effect";
@@ -54,7 +53,6 @@ function Home() {
     return (
         // `relative z-10` keeps the content above Jinx's monkey, which sits in the corner behind it
         <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-16 px-6 pt-16 pb-32 md:pt-36 md:pb-44">
-            <LanguageLink href="/ar" lang="ar" label="العربية" />
             {/* Hero */}
             <section className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
                 <div className="flex flex-col gap-3 md:max-w-[75%]">

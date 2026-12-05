@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 import { ArrowLeft } from "lucide-react";
 
-import { LanguageLink } from "@/components/general/language-link";
 import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +14,6 @@ export function Page({
     titleTransitionName,
     description,
     meta,
-    language,
     lang = "en",
     children,
 }: {
@@ -29,8 +27,6 @@ export function Page({
     description?: string;
     /** Extra line under the description, e.g. a date */
     meta?: ReactNode;
-    /** The same page in the other language, linked in the top corner */
-    language?: { href: string; lang: Lang; label: string };
     /** The page's language, for the screen-reader text of the back link */
     lang?: Lang;
     children: ReactNode;
@@ -46,7 +42,6 @@ export function Page({
 
     return (
         <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-10 px-6 pt-16 pb-32 md:pt-28 md:pb-44">
-            {language && <LanguageLink {...language} />}
             <header className="flex flex-col gap-3">
                 <a
                     href={back.href}
