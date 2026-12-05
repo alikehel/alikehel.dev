@@ -18,25 +18,25 @@ export function Card({ className, logoUrl, title, titleTransitionName, subtitle,
     // Links to other sites open in a new tab and get a diagonal arrow; links within the site get a straight one
     const external = href ? /^https?:/.test(href) : false;
 
-    // The text is as tall as the logo: one line each for the title, the subtitle and the description, which gets two
-    // lines when there's no subtitle. Longer text ends in an ellipsis; hovering shows more, and the page the card links
-    // to has all of it.
+    // The text is as tall as the logo: three 24px lines, one each for the title, the subtitle and the description,
+    // which gets two lines when there's no subtitle. Longer text ends in an ellipsis; hovering shows more, and the page
+    // the card links to has all of it.
     const content = (
         <>
-            <div className="flex min-w-0 flex-row items-center gap-3">
+            <div className="flex min-w-0 flex-row items-center gap-4">
                 {logoUrl && (
                     <img
                         src={logoUrl}
                         alt=""
-                        width={64}
-                        height={64}
+                        width={72}
+                        height={72}
                         loading="lazy"
                         decoding="async"
-                        className="h-16 w-16 shrink-0 rounded-xl"
+                        className="h-18 w-18 shrink-0 rounded-xl"
                     />
                 )}
                 {/* At least as tall as the logo too, so every title starts level with its logo's top */}
-                <div className={cn("min-w-0", logoUrl && "min-h-16")}>
+                <div className={cn("min-w-0", logoUrl && "min-h-18")}>
                     <h3
                         className={cn("line-clamp-1 text-xl leading-6", titleTransitionName && "shared-title w-fit")}
                         style={titleTransitionName ? { viewTransitionName: titleTransitionName } : undefined}
@@ -48,26 +48,30 @@ export function Card({ className, logoUrl, title, titleTransitionName, subtitle,
                         // so the card stays the same size
                         <div className="relative">
                             <div className="transition-opacity duration-200 group-hover:opacity-0 group-focus-visible:opacity-0">
-                                <p className="line-clamp-1 text-sm text-neutral-400">{subtitle}</p>
-                                <p className="line-clamp-1 leading-5 opacity-80">{description}</p>
+                                <p className="line-clamp-1 text-sm leading-6 text-neutral-400">{subtitle}</p>
+                                <p className="line-clamp-1 leading-6 text-neutral-300">{description}</p>
                             </div>
                             <div
                                 aria-hidden="true"
-                                className="absolute inset-0 flex flex-col justify-end opacity-0 transition-opacity duration-200 group-hover:opacity-80 group-focus-visible:opacity-80"
+                                className="absolute inset-0 flex flex-col justify-end opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
                             >
-                                <p className="line-clamp-2 leading-5">{description}</p>
+                                <p className="line-clamp-2 leading-6 text-neutral-300">{description}</p>
                             </div>
                         </div>
                     ) : (
                         <>
-                            {subtitle && <p className="line-clamp-1 text-sm text-neutral-400">{subtitle}</p>}
-                            {description && <p className="line-clamp-2 leading-5 opacity-80">{description}</p>}
+                            {subtitle && <p className="line-clamp-1 text-sm leading-6 text-neutral-400">{subtitle}</p>}
+                            {description && <p className="line-clamp-2 leading-6 text-neutral-300">{description}</p>}
                         </>
                     )}
                 </div>
             </div>
             {/* As narrow as the longest date, so the description gets the rest of the width */}
-            {date && <p className="hidden min-w-40 shrink-0 text-end whitespace-nowrap opacity-80 sm:block">{date}</p>}
+            {date && (
+                <p className="hidden min-w-40 shrink-0 text-end whitespace-nowrap text-neutral-300 tabular-nums sm:block">
+                    {date}
+                </p>
+            )}
         </>
     );
 
