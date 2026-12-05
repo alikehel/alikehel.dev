@@ -6,6 +6,9 @@
     left: 0;
     width: 100vw;
     height: 100vh;
+    /* Each layer is a 1px element whose stars are shadows cast to its right. On right-to-left pages the element
+       would start at the right edge and every star would land off screen, so the sky stays left to right. */
+    direction: ltr;
 }
 
 .stars {
