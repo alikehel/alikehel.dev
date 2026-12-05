@@ -61,7 +61,7 @@ export function Page({
                             width={64}
                             height={64}
                             fetchPriority="high"
-                            className="h-16 w-16 shrink-0 rounded-xl bg-white"
+                            className="h-16 w-16 shrink-0 rounded-xl"
                         />
                         {heading}
                     </div>

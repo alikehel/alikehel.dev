@@ -29,7 +29,7 @@ export function Card({ className, logoUrl, title, titleTransitionName, subtitle,
                         height={64}
                         loading="lazy"
                         decoding="async"
-                        className="h-16 w-16 shrink-0 rounded-xl bg-white"
+                        className="h-16 w-16 shrink-0 rounded-xl"
                     />
                 )}
                 <div>
