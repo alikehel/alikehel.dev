@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Mail, Send } from "lucide-react";
+import { LoaderCircle, Mail, Send } from "lucide-react";
 
 import { Page } from "@/components/general/page";
 import { Icons } from "@/components/icons";
@@ -46,6 +46,7 @@ const copy = {
             message: "A project, a role, or just a hello",
         },
         send: "Send message",
+        sending: "Sending…",
         direct: (
             <>
                 Or email me at {emailLink}, or message me on {linkedinLink}.
@@ -71,6 +72,7 @@ const copy = {
         fields: { name: "الاسم", contact: "البريد الإلكتروني أو رقم الهاتف", message: "الرسالة" },
         placeholders: { name: "اسمك", contact: "لأتمكن من الرد عليك", message: "مشروع، أو فرصة عمل، أو مجرد تحية" },
         send: "إرسال الرسالة",
+        sending: "جارٍ الإرسال…",
         direct: (
             <>
                 أو راسلني مباشرة على {emailLink}، أو على {linkedinLink}.
@@ -115,6 +117,26 @@ const fieldClassName =
 
 const directLinkClassName = "link inline-flex items-center gap-1.5 [--link-base:transparent] hover:text-white";
 
+// The only JavaScript the site adds itself, a few lines inlined after the form. While a message is on its way, the
+// button shows that it's sending, and a second click doesn't send it twice. Coming back with the back button restores
+// the page as it was left, so the button starts over then. Without the script the form works the same, just with no
+// sign that it's sending. CSS alone can't tell: Safari doesn't focus a clicked button, and on iPhones a tapped button
+// doesn't match :active.
+const sendingScript = `{
+const form = document.getElementById("contact-form");
+const button = form.querySelector("button");
+form.addEventListener("submit", (event) => {
+    if ("sending" in button.dataset) return event.preventDefault();
+    button.dataset.sending = "";
+    button.setAttribute("aria-disabled", "true");
+});
+addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    delete button.dataset.sending;
+    button.removeAttribute("aria-disabled");
+});
+}`;
+
 function Field({ label, children }: { label: string; children: ReactNode }) {
     return (
         <label className="flex flex-col gap-2">
@@ -131,6 +153,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             <div className="flex flex-col gap-5">
                 {/* A card addressed to me, like a letter */}
                 <form
+                    id="contact-form"
                     method="post"
                     action="/api/contact"
                     className="flex flex-col gap-5 rounded-2xl bg-neutral-900/70 p-5 ring-1 ring-neutral-800 sm:p-6"
@@ -195,17 +218,24 @@ export function ContactPage({ lang }: { lang: Lang }) {
                             className={cn(fieldClassName, "resize-y")}
                         />
                     </Field>
+                    {/* While it sends (see sendingScript), a spinner and "Sending…" take the place of the label and the arrow */}
                     <button
                         type="submit"
-                        className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#4177BD] px-6 py-3 font-semibold text-white transition hover:bg-[#3a6aa8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                        className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#4177BD] px-6 py-3 font-semibold text-white transition hover:bg-[#3a6aa8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white data-sending:cursor-progress"
                     >
-                        {t.send}
+                        <LoaderCircle
+                            aria-hidden="true"
+                            className="hidden h-4 w-4 group-data-sending:block motion-safe:animate-spin"
+                        />
+                        <span className="hidden group-data-sending:inline">{t.sending}</span>
+                        <span className="group-data-sending:hidden">{t.send}</span>
                         <Send
                             aria-hidden="true"
-                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-data-sending:hidden rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                         />
                     </button>
                 </form>
+                <script dangerouslySetInnerHTML={{ __html: sendingScript }} />
                 {/* Or skip the form */}
                 <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-neutral-400">
                     <a href={`mailto:${email}`} className={directLinkClassName}>

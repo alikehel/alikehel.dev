@@ -37,4 +37,4 @@ Pushing to `main` deploys through Cloudflare Workers Builds.
 
 The contact form needs Email Routing on the alikehel.dev zone (Cloudflare dashboard: alikehel.dev, Email, Email Routing), with the address in `wrangler.jsonc` added and verified as a destination address. Until then the form shows its error page, which points to my email address.
 
-Every page is prerendered at build time, and production loads no JavaScript bundle. The only scripts on a page are a small inline one that TanStack Router adds and the Cloudflare Web Analytics beacon, which Cloudflare injects at the edge.
+Every page is prerendered at build time, and production loads no JavaScript bundle. The only scripts on a page are a small inline one that TanStack Router adds and the Cloudflare Web Analytics beacon, which Cloudflare injects at the edge. The contact pages add a few lines of their own, which show that the form is sending (see `contact.tsx`).
