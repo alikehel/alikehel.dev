@@ -42,29 +42,28 @@ export const resume = {
             Software Engineer
         </strong>,
         ". I build web apps with TypeScript, and I love watching ",
-        <img
-            key={"killua"}
-            className="mr-0.5 inline-block max-h-[1.3rem] max-w-[1.3rem] rounded-full border-2 border-[#4177BD] bg-white object-cover"
-            src={"/other/hxh.jpg"}
-            // Decorative: the word next to it says what it is. Alt text here would end up in search snippets.
-            alt=""
-            width={64}
-            height={64}
-        />,
-        <span key={"anime"} className="text-[#4177BD]">
-            anime
+        // Each picture stays on the same line as its word
+        <span key={"anime"} className="whitespace-nowrap">
+            <img
+                className="mr-0.5 inline-block max-h-[1.3rem] max-w-[1.3rem] rounded-full border-2 border-[#4177BD] bg-white object-cover"
+                src={"/other/hxh.jpg"}
+                // Decorative: the word next to it says what it is. Alt text here would end up in search snippets.
+                alt=""
+                width={64}
+                height={64}
+            />
+            <span className="text-[#4177BD]">anime</span>
         </span>,
         " and playing ",
-        <img
-            key={"solis"}
-            className="mr-0.5 inline-block max-h-[1.3rem] max-w-[1.3rem] rounded-full border-2 border-[#4177BD] bg-white object-cover"
-            src={"/other/r6s.jpg"}
-            alt=""
-            width={64}
-            height={64}
-        />,
-        <span key={"games"} className="text-[#4177BD]">
-            games
+        <span key={"games"} className="whitespace-nowrap">
+            <img
+                className="mr-0.5 inline-block max-h-[1.3rem] max-w-[1.3rem] rounded-full border-2 border-[#4177BD] bg-white object-cover"
+                src={"/other/r6s.jpg"}
+                alt=""
+                width={64}
+                height={64}
+            />
+            <span className="text-[#4177BD]">games</span>
         </span>,
         ".",
     ],

@@ -21,15 +21,15 @@ export const resumeAr = {
             مهندس برمجيات
         </strong>,
         ". أبني تطبيقات الويب بلغة TypeScript، وأحب مشاهدة ",
-        // Decorative: the word next to it says what it is
-        <img key={"killua"} className={imageClassName} src={"/other/hxh.jpg"} alt="" width={64} height={64} />,
-        <span key={"anime"} className="text-[#4177BD]">
-            الأنمي
+        // Decorative: the word next to it says what it is. Each picture stays on the same line as its word.
+        <span key={"anime"} className="whitespace-nowrap">
+            <img className={imageClassName} src={"/other/hxh.jpg"} alt="" width={64} height={64} />
+            <span className="text-[#4177BD]">الأنمي</span>
         </span>,
         " ولعب ",
-        <img key={"solis"} className={imageClassName} src={"/other/r6s.jpg"} alt="" width={64} height={64} />,
-        <span key={"games"} className="text-[#4177BD]">
-            ألعاب الفيديو
+        <span key={"games"} className="whitespace-nowrap">
+            <img className={imageClassName} src={"/other/r6s.jpg"} alt="" width={64} height={64} />
+            <span className="text-[#4177BD]">ألعاب الفيديو</span>
         </span>,
         ".",
     ],
