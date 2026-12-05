@@ -90,6 +90,13 @@
         color: var(--color-foreground);
     }
 
+    /* Arabic pages start the font list at system-ui, which reaches the system's Arabic face (SF Arabic on Apple).
+       The default list starts with ui-sans-serif, which has no Arabic, so Chrome fell back to Arial: about a fifth
+       smaller and a different design. */
+    html:lang(ar) {
+        font-family: system-ui, sans-serif;
+    }
+
     ::selection {
         background-color: rgb(65 119 189 / 0.55);
         color: white;
