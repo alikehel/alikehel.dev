@@ -18,9 +18,12 @@ export function Card({ className, logoUrl, title, titleTransitionName, subtitle,
     // Links to other sites open in a new tab and get a diagonal arrow; links within the site get a straight one
     const external = href ? /^https?:/.test(href) : false;
 
+    // The text is as tall as the logo: one line each for the title, the subtitle and the description, which gets two
+    // lines when there's no subtitle. Longer text ends in an ellipsis; hovering shows more, and the page the card links
+    // to has all of it.
     const content = (
         <>
-            <div className="flex flex-row items-center gap-3">
+            <div className="flex min-w-0 flex-row items-center gap-3">
                 {logoUrl && (
                     <img
                         src={logoUrl}
@@ -32,23 +35,44 @@ export function Card({ className, logoUrl, title, titleTransitionName, subtitle,
                         className="h-16 w-16 shrink-0 rounded-xl"
                     />
                 )}
-                <div>
+                {/* At least as tall as the logo too, so every title starts level with its logo's top */}
+                <div className={cn("min-w-0", logoUrl && "min-h-16")}>
                     <h3
-                        className={cn("text-xl", titleTransitionName && "shared-title w-fit")}
+                        className={cn("line-clamp-1 text-xl leading-6", titleTransitionName && "shared-title w-fit")}
                         style={titleTransitionName ? { viewTransitionName: titleTransitionName } : undefined}
                     >
                         {href ? <TitleWithArrow title={title} external={external} className="h-4 w-4" /> : title}
                     </h3>
-                    {subtitle && <p className="text-sm text-neutral-400">{subtitle}</p>}
-                    {description && <p className="opacity-80">{description}</p>}
+                    {subtitle && description ? (
+                        // Hovering or focusing the card fades the role out and shows the whole description in its place,
+                        // so the card stays the same size
+                        <div className="relative">
+                            <div className="transition-opacity duration-200 group-hover:opacity-0 group-focus-visible:opacity-0">
+                                <p className="line-clamp-1 text-sm text-neutral-400">{subtitle}</p>
+                                <p className="line-clamp-1 leading-5 opacity-80">{description}</p>
+                            </div>
+                            <div
+                                aria-hidden="true"
+                                className="absolute inset-0 flex flex-col justify-end opacity-0 transition-opacity duration-200 group-hover:opacity-80 group-focus-visible:opacity-80"
+                            >
+                                <p className="line-clamp-2 leading-5">{description}</p>
+                            </div>
+                        </div>
+                    ) : (
+                        <>
+                            {subtitle && <p className="line-clamp-1 text-sm text-neutral-400">{subtitle}</p>}
+                            {description && <p className="line-clamp-2 leading-5 opacity-80">{description}</p>}
+                        </>
+                    )}
                 </div>
             </div>
-            {date && <p className="hidden w-64 shrink-0 text-end opacity-80 sm:block">{date}</p>}
+            {/* As narrow as the longest date, so the description gets the rest of the width */}
+            {date && <p className="hidden min-w-40 shrink-0 text-end whitespace-nowrap opacity-80 sm:block">{date}</p>}
         </>
     );
 
     // Padding stays constant (offset by the negative margin) so hovering only changes the background, not the layout
-    const layout = "-mx-4 flex flex-row items-center justify-between rounded-xl px-4 py-2";
+    const layout = "-mx-4 flex flex-row items-center justify-between gap-6 rounded-xl px-4 py-2";
 
     if (href) {
         return (
