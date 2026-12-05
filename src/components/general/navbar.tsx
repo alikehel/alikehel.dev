@@ -44,7 +44,7 @@ export function Navbar() {
             aria-label={ar ? "القائمة الرئيسية" : "Main"}
             // The dock keeps its left-to-right order on Arabic pages too
             dir="ltr"
-            className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center md:bottom-5"
+            className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center md:bottom-5 lg:inset-x-auto lg:inset-y-0 lg:left-5 lg:items-center"
         >
             <FloatingDock
                 pages={pages.map((page) => {

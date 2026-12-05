@@ -210,6 +210,25 @@
         }
     }
 
+    /* Down the left side on wide screens: the separator lies flat between the groups, and the dot sits left of
+       the icon, like a macOS dock on the left */
+    @media (min-width: 64rem) {
+        .dock-separator::before {
+            top: 0.34375rem;
+            bottom: auto;
+            left: 0.5rem;
+            width: 1.5rem;
+            height: 1px;
+        }
+
+        .dock-item[data-active] .dock-circle::after {
+            top: 50%;
+            left: auto;
+            right: calc(100% + 0.25rem);
+            translate: 0 -50%;
+        }
+    }
+
     /* Magnify only with a mouse: the hovered icon grows and its neighbors grow a bit less.
        Each link's padding spans the gaps, so the hover never drops while moving across. */
     @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
