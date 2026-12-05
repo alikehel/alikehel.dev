@@ -10,23 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArRouteImport } from './routes/ar'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as UsesRouteImport } from './routes/uses'
+import { Route as ApiContactRouteImport } from './routes/api.contact'
+import { Route as ArContactRouteImport } from './routes/ar_.contact'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
+import { Route as ContactErrorRouteImport } from './routes/contact_.error'
+import { Route as ContactSentRouteImport } from './routes/contact_.sent'
 import { Route as EducationSlugRouteImport } from './routes/education.$slug'
 import { Route as FreelanceSlugRouteImport } from './routes/freelance.$slug'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
+import { Route as ArContactErrorRouteImport } from './routes/ar_.contact_.error'
+import { Route as ArContactSentRouteImport } from './routes/ar_.contact_.sent'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArRoute = ArRouteImport.update({
+  id: '/ar',
+  path: '/ar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -39,9 +57,29 @@ const UsesRoute = UsesRouteImport.update({
   path: '/uses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArContactRoute = ArContactRouteImport.update({
+  id: '/ar_/contact',
+  path: '/ar/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog_/$slug',
   path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactErrorRoute = ContactErrorRouteImport.update({
+  id: '/contact_/error',
+  path: '/contact/error',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactSentRoute = ContactSentRouteImport.update({
+  id: '/contact_/sent',
+  path: '/contact/sent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EducationSlugRoute = EducationSlugRouteImport.update({
@@ -64,87 +102,153 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArContactErrorRoute = ArContactErrorRouteImport.update({
+  id: '/ar_/contact_/error',
+  path: '/ar/contact/error',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArContactSentRoute = ArContactSentRouteImport.update({
+  id: '/ar_/contact_/sent',
+  path: '/ar/contact/sent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ar': typeof ArRoute
   '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/uses': typeof UsesRoute
+  '/api/contact': typeof ApiContactRoute
+  '/ar/contact': typeof ArContactRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/contact/error': typeof ContactErrorRoute
+  '/contact/sent': typeof ContactSentRoute
   '/education/$slug': typeof EducationSlugRoute
   '/freelance/$slug': typeof FreelanceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/ar/contact/error': typeof ArContactErrorRoute
+  '/ar/contact/sent': typeof ArContactSentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ar': typeof ArRoute
   '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/uses': typeof UsesRoute
+  '/api/contact': typeof ApiContactRoute
+  '/ar/contact': typeof ArContactRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/contact/error': typeof ContactErrorRoute
+  '/contact/sent': typeof ContactSentRoute
   '/education/$slug': typeof EducationSlugRoute
   '/freelance/$slug': typeof FreelanceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/ar/contact/error': typeof ArContactErrorRoute
+  '/ar/contact/sent': typeof ArContactSentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ar': typeof ArRoute
   '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/uses': typeof UsesRoute
+  '/api/contact': typeof ApiContactRoute
+  '/ar_/contact': typeof ArContactRoute
   '/blog_/$slug': typeof BlogSlugRoute
+  '/contact_/error': typeof ContactErrorRoute
+  '/contact_/sent': typeof ContactSentRoute
   '/education/$slug': typeof EducationSlugRoute
   '/freelance/$slug': typeof FreelanceSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/ar_/contact_/error': typeof ArContactErrorRoute
+  '/ar_/contact_/sent': typeof ArContactSentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ar'
     | '/blog'
+    | '/contact'
     | '/rss.xml'
     | '/uses'
+    | '/api/contact'
+    | '/ar/contact'
     | '/blog/$slug'
+    | '/contact/error'
+    | '/contact/sent'
     | '/education/$slug'
     | '/freelance/$slug'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/ar/contact/error'
+    | '/ar/contact/sent'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ar'
     | '/blog'
+    | '/contact'
     | '/rss.xml'
     | '/uses'
+    | '/api/contact'
+    | '/ar/contact'
     | '/blog/$slug'
+    | '/contact/error'
+    | '/contact/sent'
     | '/education/$slug'
     | '/freelance/$slug'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/ar/contact/error'
+    | '/ar/contact/sent'
   id:
     | '__root__'
     | '/'
+    | '/ar'
     | '/blog'
+    | '/contact'
     | '/rss.xml'
     | '/uses'
+    | '/api/contact'
+    | '/ar_/contact'
     | '/blog_/$slug'
+    | '/contact_/error'
+    | '/contact_/sent'
     | '/education/$slug'
     | '/freelance/$slug'
     | '/projects/$slug'
     | '/work/$slug'
+    | '/ar_/contact_/error'
+    | '/ar_/contact_/sent'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArRoute: typeof ArRoute
   BlogRoute: typeof BlogRoute
+  ContactRoute: typeof ContactRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   UsesRoute: typeof UsesRoute
+  ApiContactRoute: typeof ApiContactRoute
+  ArContactRoute: typeof ArContactRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  ContactErrorRoute: typeof ContactErrorRoute
+  ContactSentRoute: typeof ContactSentRoute
   EducationSlugRoute: typeof EducationSlugRoute
   FreelanceSlugRoute: typeof FreelanceSlugRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  ArContactErrorRoute: typeof ArContactErrorRoute
+  ArContactSentRoute: typeof ArContactSentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -156,11 +260,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ar': {
+      id: '/ar'
+      path: '/ar'
+      fullPath: '/ar'
+      preLoaderRoute: typeof ArRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
       fullPath: '/blog'
       preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -177,11 +295,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar_/contact': {
+      id: '/ar_/contact'
+      path: '/ar/contact'
+      fullPath: '/ar/contact'
+      preLoaderRoute: typeof ArContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog_/$slug': {
       id: '/blog_/$slug'
       path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact_/error': {
+      id: '/contact_/error'
+      path: '/contact/error'
+      fullPath: '/contact/error'
+      preLoaderRoute: typeof ContactErrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact_/sent': {
+      id: '/contact_/sent'
+      path: '/contact/sent'
+      fullPath: '/contact/sent'
+      preLoaderRoute: typeof ContactSentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/education/$slug': {
@@ -212,19 +358,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ar_/contact_/error': {
+      id: '/ar_/contact_/error'
+      path: '/ar/contact/error'
+      fullPath: '/ar/contact/error'
+      preLoaderRoute: typeof ArContactErrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar_/contact_/sent': {
+      id: '/ar_/contact_/sent'
+      path: '/ar/contact/sent'
+      fullPath: '/ar/contact/sent'
+      preLoaderRoute: typeof ArContactSentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArRoute: ArRoute,
   BlogRoute: BlogRoute,
+  ContactRoute: ContactRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   UsesRoute: UsesRoute,
+  ApiContactRoute: ApiContactRoute,
+  ArContactRoute: ArContactRoute,
   BlogSlugRoute: BlogSlugRoute,
+  ContactErrorRoute: ContactErrorRoute,
+  ContactSentRoute: ContactSentRoute,
   EducationSlugRoute: EducationSlugRoute,
   FreelanceSlugRoute: FreelanceSlugRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
+  ArContactErrorRoute: ArContactErrorRoute,
+  ArContactSentRoute: ArContactSentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
-import { Asset, HeadContent, Scripts, createRootRoute, useTags } from "@tanstack/react-router";
+import { Asset, HeadContent, Scripts, createRootRoute, useLocation, useTags } from "@tanstack/react-router";
 
 import { Navbar } from "@/components/general/navbar";
 import { resume } from "@/data/resume";
+import { langFromPath, textDirection } from "@/lib/i18n";
 import appCss from "@/styles/globals.css?inline";
 import appCssUrl from "@/styles/globals.css?url";
 
@@ -88,8 +89,11 @@ function StaticHeadContent() {
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+    // Pages under /ar are in Arabic, right to left
+    const lang = langFromPath(useLocation({ select: (location) => location.pathname }));
+
     return (
-        <html lang="en" className="dark">
+        <html lang={lang} dir={textDirection(lang)} className="dark">
             <head>{import.meta.env.DEV ? <HeadContent /> : <StaticHeadContent />}</head>
             <body className="antialiased">
                 <div hidden dangerouslySetInnerHTML={{ __html: `<!--${sourceNote}-->` }} />

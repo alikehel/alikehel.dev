@@ -267,6 +267,11 @@ export default defineConfig({
                     path: `/#${id}`,
                     sitemap: { exclude: true },
                 })),
+                // Shown after sending the contact form: not linked from any page, and kept out of the sitemap
+                ...["/contact/sent", "/contact/error", "/ar/contact/sent", "/ar/contact/error"].map((path) => ({
+                    path,
+                    sitemap: { exclude: true },
+                })),
             ],
             sitemap: { enabled: true, host: siteUrl },
         }),

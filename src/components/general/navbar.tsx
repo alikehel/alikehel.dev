@@ -3,6 +3,7 @@ import { House, NotebookPen, Wrench } from "lucide-react";
 
 import { FloatingDock } from "@/components/ui/floating-dock";
 import { resume } from "@/data/resume";
+import { langFromPath } from "@/lib/i18n";
 
 const iconClassName = "h-full w-full text-neutral-300";
 
@@ -18,24 +19,42 @@ const links = resume.contact.social.map((item) => ({
     icon: item.icon({ className: iconClassName }),
 }));
 
+// Tooltips on the Arabic pages, where Home also leads to the Arabic home page
+const arabic: Record<string, string> = {
+    Home: "الرئيسية",
+    Blog: "المدونة",
+    Uses: "أدواتي",
+    Email: "البريد",
+    Resume: "السيرة الذاتية",
+};
+
 export function Navbar() {
     const pathname = useLocation({ select: (location) => location.pathname });
+    const ar = langFromPath(pathname) === "ar";
+    const translate = <T extends { title: string }>(item: T) =>
+        ar ? { ...item, title: arabic[item.title] ?? item.title } : item;
 
     return (
         <nav
-            aria-label="Main"
+            aria-label={ar ? "القائمة الرئيسية" : "Main"}
+            // The dock keeps its left-to-right order on Arabic pages too
+            dir="ltr"
             className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center md:bottom-5"
         >
             <FloatingDock
-                pages={pages.map((page) => ({
-                    ...page,
-                    current: pathname === page.href,
-                    active:
-                        page.href === "/"
-                            ? pathname === "/"
-                            : pathname === page.href || pathname.startsWith(`${page.href}/`),
-                }))}
-                links={links}
+                pages={pages.map((page) => {
+                    const href = ar && page.href === "/" ? "/ar" : page.href;
+                    return {
+                        ...translate(page),
+                        href,
+                        current: pathname === href,
+                        active:
+                            page.href === "/"
+                                ? pathname === href
+                                : pathname === href || pathname.startsWith(`${href}/`),
+                    };
+                })}
+                links={links.map(translate)}
             />
         </nav>
     );

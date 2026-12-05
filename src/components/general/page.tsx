@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { ArrowLeft } from "lucide-react";
 
+import { LanguageLink } from "@/components/general/language-link";
+import type { Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 // Shell for content pages (blog, uses, entries): a link back to the parent page, the heading, then the content.
@@ -13,6 +15,8 @@ export function Page({
     titleTransitionName,
     description,
     meta,
+    language,
+    lang = "en",
     children,
 }: {
     /** The parent page, e.g. { href: "/blog", label: "Blog" } */
@@ -25,6 +29,10 @@ export function Page({
     description?: string;
     /** Extra line under the description, e.g. a date */
     meta?: ReactNode;
+    /** The same page in the other language, linked in the top corner */
+    language?: { href: string; lang: Lang; label: string };
+    /** The page's language, for the screen-reader text of the back link */
+    lang?: Lang;
     children: ReactNode;
 }) {
     const heading = (
@@ -38,6 +46,7 @@ export function Page({
 
     return (
         <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-10 px-6 pt-16 pb-32 md:pt-28 md:pb-44">
+            {language && <LanguageLink {...language} />}
             <header className="flex flex-col gap-3">
                 <a
                     href={back.href}
@@ -45,9 +54,9 @@ export function Page({
                 >
                     <ArrowLeft
                         aria-hidden="true"
-                        className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
+                        className="h-4 w-4 transition-transform group-hover:-translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:translate-x-0.5"
                     />
-                    <span className="sr-only">Back to</span> {back.label}
+                    <span className="sr-only">{lang === "ar" ? "العودة إلى" : "Back to"}</span> {back.label}
                 </a>
                 {logoUrl ? (
                     <div className="flex items-center gap-4">

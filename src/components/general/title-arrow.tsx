@@ -17,7 +17,7 @@ export function TitleWithArrow({
     const words = title.split(" ");
     const last = words.pop();
     const arrowClassName = cn(
-        "ml-1.5 inline-block align-[-0.05em] text-neutral-400 transition duration-200 group-hover:translate-x-0.5 group-hover:text-white",
+        "ms-1.5 inline-block align-[-0.05em] text-neutral-400 transition duration-200 group-hover:translate-x-0.5 group-hover:text-white rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5",
         external && "group-hover:-translate-y-0.5",
         className,
     );

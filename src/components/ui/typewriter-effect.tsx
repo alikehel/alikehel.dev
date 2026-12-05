@@ -5,7 +5,16 @@ interface Word {
     className?: string;
 }
 
-export function TypewriterEffect({ words, className }: { words: Word[]; className?: string }) {
+export function TypewriterEffect({
+    words,
+    className,
+    byWord = false,
+}: {
+    words: Word[];
+    className?: string;
+    /** Fade in whole words instead of letters, for Arabic, whose letters join up */
+    byWord?: boolean;
+}) {
     // Index of each word's first character, used to stagger the per-character animation
     const starts: number[] = [];
     let total = 0;
@@ -18,15 +27,24 @@ export function TypewriterEffect({ words, className }: { words: Word[]; classNam
         <div className={className}>
             {words.map((word, wordIndex) => (
                 <span key={wordIndex} className="inline-block">
-                    {word.text.split("").map((char, charIndex) => (
+                    {byWord ? (
                         <span
-                            key={charIndex}
                             className={cn("typewriter-char", word.className)}
-                            style={{ animationDelay: `${(starts[wordIndex] + charIndex) * 0.1}s` }}
+                            style={{ animationDelay: `${wordIndex * 0.3}s` }}
                         >
-                            {char}
+                            {word.text}
                         </span>
-                    ))}
+                    ) : (
+                        word.text.split("").map((char, charIndex) => (
+                            <span
+                                key={charIndex}
+                                className={cn("typewriter-char", word.className)}
+                                style={{ animationDelay: `${(starts[wordIndex] + charIndex) * 0.1}s` }}
+                            >
+                                {char}
+                            </span>
+                        ))
+                    )}
                     &nbsp;
                 </span>
             ))}

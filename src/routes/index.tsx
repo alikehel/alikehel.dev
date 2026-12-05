@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Card } from "@/components/general/card";
+import { LanguageLink } from "@/components/general/language-link";
 import { Skills } from "@/components/general/skills";
 import SparklesText from "@/components/ui/sparkles-text";
 import { TypewriterEffect } from "@/components/ui/typewriter-effect";
@@ -11,7 +12,13 @@ import { type Section, dateLabel, entryPath, sections } from "@/lib/entries";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-    head: () => pageHead({ path: "/", title: `${resume.name} | ${resume.title}`, description: resume.summary }),
+    head: () =>
+        pageHead({
+            path: "/",
+            title: `${resume.name} | ${resume.title}`,
+            description: resume.summary,
+            alternates: { en: "/", ar: "/ar" },
+        }),
     component: Home,
 });
 
@@ -47,6 +54,7 @@ function Home() {
     return (
         // `relative z-10` keeps the content above Jinx's monkey, which sits in the corner behind it
         <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-16 px-6 pt-16 pb-32 md:pt-36 md:pb-44">
+            <LanguageLink href="/ar" lang="ar" label="العربية" />
             {/* Hero */}
             <section className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
                 <div className="flex flex-col gap-3 md:max-w-[75%]">
@@ -151,10 +159,14 @@ function Home() {
                     Have a project in mind, a role to fill, or just want to talk about anime? Message me on{" "}
                     <a className="link text-[#4177BD]" href={linkedinUrl}>
                         LinkedIn
-                    </a>{" "}
-                    or send me an{" "}
+                    </a>
+                    , send me an{" "}
                     <a className="link text-[#4177BD]" href={emailUrl}>
                         email
+                    </a>
+                    , or use the{" "}
+                    <a className="link text-[#4177BD]" href="/contact">
+                        contact form
                     </a>
                     . I&apos;m always open to new opportunities and collaborations.
                 </p>
