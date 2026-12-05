@@ -23,33 +23,35 @@ export const Route = createFileRoute("/blog")({
 function BlogPage() {
     return (
         <Page back={{ href: "/", label: "Home" }} title="Blog" description={description}>
-            <ul className="flex flex-col gap-4">
-                {posts.map((post) => (
-                    <li key={post.slug}>
-                        <a
-                            href={`/blog/${post.slug}`}
-                            // Lifts a little on hover, like the cards on the home page
-                            className="group relative -mx-4 flex flex-col gap-1 rounded-xl px-4 py-3 transition duration-200 after:absolute after:inset-x-0 after:top-full after:h-1 hover:-translate-y-0.5 hover:bg-[#70707050]"
-                        >
-                            {/* Same name as the post page's heading, so the title flies into place */}
-                            <h2
-                                className="shared-title w-fit text-2xl font-bold"
-                                style={{ viewTransitionName: `post-${post.slug}` }}
+            <div className="flex flex-col gap-4">
+                <ul className="flex flex-col gap-2">
+                    {posts.map((post) => (
+                        <li key={post.slug}>
+                            <a
+                                href={`/blog/${post.slug}`}
+                                // Lifts a little on hover, like the cards on the home page
+                                className="group relative -mx-4 flex flex-col gap-1 rounded-xl px-4 py-2 transition duration-200 after:absolute after:inset-x-0 after:top-full after:h-1 hover:-translate-y-0.5 hover:bg-[#70707050]"
                             >
-                                <TitleWithArrow title={post.title} className="h-5 w-5" />
-                            </h2>
-                            <p className="opacity-80">{post.description}</p>
-                            <time dateTime={post.date} className="text-sm opacity-60">
-                                {formatDate(post.date)}
-                            </time>
-                        </a>
-                    </li>
-                ))}
-            </ul>
-            <a href="/rss.xml" className="link inline-flex w-fit items-center gap-1.5 text-sm text-[#4177BD]">
-                <Rss aria-hidden="true" className="h-4 w-4" />
-                RSS feed
-            </a>
+                                {/* Same name as the post page's heading, so the title flies into place */}
+                                <h2
+                                    className="shared-title w-fit text-xl leading-6"
+                                    style={{ viewTransitionName: `post-${post.slug}` }}
+                                >
+                                    <TitleWithArrow title={post.title} className="h-4 w-4" />
+                                </h2>
+                                <p className="text-pretty text-neutral-300">{post.description}</p>
+                                <time dateTime={post.date} className="text-sm text-neutral-400 tabular-nums">
+                                    {formatDate(post.date)}
+                                </time>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <a href="/rss.xml" className="link inline-flex w-fit items-center gap-1.5 text-[#4177BD]">
+                    <Rss aria-hidden="true" className="h-4 w-4" />
+                    RSS feed
+                </a>
+            </div>
         </Page>
     );
 }

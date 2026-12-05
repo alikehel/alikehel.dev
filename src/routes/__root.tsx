@@ -95,7 +95,10 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
     return (
         <html lang={lang} dir={textDirection(lang)} className="dark">
             <head>{import.meta.env.DEV ? <HeadContent /> : <StaticHeadContent />}</head>
-            <body className="antialiased">
+            {/* From 1024px the navbar is a rail on the left. Centered, the text would start 68px from it at 1024px, so up
+                to 1120px the content moves right just enough to start at 200px, clear of the rail and its tooltips.
+                Wider screens center it as usual. */}
+            <body className="antialiased lg:pl-[max(0px,70rem_-_100vw)]">
                 <div hidden dangerouslySetInnerHTML={{ __html: `<!--${sourceNote}-->` }} />
                 {children}
                 <Navbar />
@@ -122,7 +125,8 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 function NotFound() {
     return (
         // `not-found` hides the corner monkey here, since it's already in the heading (see space.css)
-        <main className="not-found relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-4 px-6 text-center">
+        // The same top and bottom space as the other pages, so the link never ends up behind the navbar
+        <main className="not-found relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center gap-4 px-6 pt-16 pb-32 text-center md:pt-28 md:pb-44 lg:pb-28">
             <h1 className="text-8xl font-bold sm:text-9xl">
                 <span className="sr-only">404</span>
                 {/* The zero is Jinx's monkey, floating in zero gravity */}
@@ -131,8 +135,10 @@ function NotFound() {
                     <img src="/jinx-monkey.webp" alt="" width={200} height={156} className="lost-monkey" />4
                 </span>
             </h1>
-            <p className="text-3xl font-bold">Lost in space</p>
-            <p className="text-xl opacity-80">This page drifted off into deep space, or it never existed.</p>
+            <p className="text-4xl font-bold">Lost in space</p>
+            <p className="text-xl text-balance text-neutral-300">
+                This page drifted off into deep space, or it never existed.
+            </p>
             <a href="/" className="link mt-2 text-xl text-[#4177BD]">
                 Back to Earth
             </a>

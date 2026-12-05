@@ -55,23 +55,23 @@ export function EntryPage({ section, slug }: { section: Section; slug: string })
             }
         >
             {entry.highlights.length > 0 && (
-                <section className="flex flex-col gap-4">
+                <section className="flex flex-col gap-6">
                     <h2 className="text-2xl font-bold">Highlights</h2>
-                    <ul className="flex flex-col gap-3">
+                    <ul className="flex max-w-xl flex-col gap-3">
                         {entry.highlights.map((highlight) => (
-                            <li key={highlight} className="flex gap-3 leading-relaxed">
+                            <li key={highlight} className="flex gap-3 leading-7">
                                 <span
                                     aria-hidden="true"
                                     className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#4177BD]"
                                 />
-                                <span className="opacity-90">{highlight}</span>
+                                <span className="text-pretty text-neutral-300">{highlight}</span>
                             </li>
                         ))}
                     </ul>
                 </section>
             )}
             {entry.technologies.length > 0 && (
-                <section className="flex flex-col gap-4">
+                <section className="flex flex-col gap-6">
                     <h2 className="text-2xl font-bold">{section === "education" ? "Skills" : "Technologies"}</h2>
                     <ul className="flex flex-wrap gap-2">
                         {entry.technologies.map((name) => {
@@ -100,7 +100,7 @@ export function EntryPage({ section, slug }: { section: Section; slug: string })
                 </section>
             )}
             {entry.links.length > 0 && (
-                <section className="flex flex-col gap-4">
+                <section className="flex flex-col gap-6">
                     <h2 className="text-2xl font-bold">Links</h2>
                     <ul className="flex flex-col gap-3">
                         {entry.links.map((link) => {
@@ -121,7 +121,7 @@ export function EntryPage({ section, slug }: { section: Section; slug: string })
                                             <Icon aria-hidden="true" className="h-5 w-5" />
                                         </span>
                                         <span className="flex min-w-0 flex-col">
-                                            <span className="font-medium text-white">{link.label}</span>
+                                            <span className="font-semibold text-white">{link.label}</span>
                                             <span className="truncate text-sm text-neutral-400">{detail}</span>
                                         </span>
                                         <Arrow

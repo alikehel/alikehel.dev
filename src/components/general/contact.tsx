@@ -228,12 +228,12 @@ export function ContactResultPage({ lang, result }: { lang: Lang; result: "sent"
     return (
         <Page back={t.home} title={t[result].title} description={t[result].description} lang={lang}>
             {result === "error" && (
-                <>
-                    <a href={contactPaths[lang]} className={cn(linkClassName, "w-fit text-lg")}>
+                <div className="flex flex-col gap-3">
+                    <a href={contactPaths[lang]} className={cn(linkClassName, "w-fit text-xl")}>
                         {t.error.retry}
                     </a>
-                    <p className="opacity-80">{t.direct}</p>
-                </>
+                    <p className="text-neutral-300">{t.direct}</p>
+                </div>
             )}
         </Page>
     );

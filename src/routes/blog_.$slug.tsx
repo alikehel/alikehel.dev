@@ -46,12 +46,12 @@ function PostPage() {
             titleTransitionName={`post-${slug}`}
             description={description}
             meta={
-                <time dateTime={date} className="text-sm opacity-60">
+                <time dateTime={date} className="text-sm text-neutral-400 tabular-nums">
                     {formatDate(date)}
                 </time>
             }
         >
-            <article className="prose max-w-none prose-invert prose-a:text-[#4177BD]">
+            <article className="prose max-w-xl prose-neutral prose-invert prose-a:font-normal prose-a:text-[#4177BD]">
                 <post.Content components={mdxComponents} />
             </article>
         </Page>

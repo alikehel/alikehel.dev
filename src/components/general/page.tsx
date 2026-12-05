@@ -33,7 +33,10 @@ export function Page({
 }) {
     const heading = (
         <h1
-            className={cn("text-4xl font-bold", titleTransitionName && "shared-title w-fit")}
+            className={cn(
+                "text-4xl font-bold text-balance rtl:leading-snug",
+                titleTransitionName && "shared-title w-fit",
+            )}
             style={titleTransitionName ? { viewTransitionName: titleTransitionName } : undefined}
         >
             {title}
@@ -41,7 +44,7 @@ export function Page({
     );
 
     return (
-        <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-10 px-6 pt-16 pb-32 md:pt-28 md:pb-44">
+        <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-12 px-6 pt-16 pb-32 md:pt-28 md:pb-44 lg:pb-28">
             <header className="flex flex-col gap-3">
                 <a
                     href={back.href}
@@ -68,7 +71,9 @@ export function Page({
                 ) : (
                     heading
                 )}
-                {description && <p className="text-xl opacity-80">{description}</p>}
+                {description && (
+                    <p className="text-xl text-pretty text-neutral-300 rtl:leading-relaxed">{description}</p>
+                )}
                 {meta}
             </header>
             {children}

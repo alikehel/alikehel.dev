@@ -52,7 +52,7 @@ function EntryCards({ section }: { section: Section }) {
 function Home() {
     return (
         // `relative z-10` keeps the content above Jinx's monkey, which sits in the corner behind it
-        <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-16 px-6 pt-16 pb-32 md:pt-36 md:pb-44">
+        <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-16 px-6 pt-16 pb-32 md:pt-36 md:pb-44 lg:pb-28">
             {/* Hero */}
             <section className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
                 <div className="flex flex-col gap-3 md:max-w-[75%]">
@@ -71,7 +71,7 @@ function Home() {
                             />
                         </SparklesText>
                     </div>
-                    <p className="text-2xl">{resume.description}</p>
+                    <p className="text-2xl text-pretty">{resume.description}</p>
                 </div>
                 {/* A fixed size: 156px wide next to the text, 223px on phones. Left to flex, the text next to it
                     squeezed it to a sliver on tablets. */}
@@ -87,65 +87,69 @@ function Home() {
                 </div>
             </section>
             {/* Skills */}
-            <section className="flex flex-col gap-8">
+            <section className="flex flex-col gap-6">
                 <h2 className="text-2xl font-bold">Skills</h2>
                 <Skills />
             </section>
             {/* Work Experience */}
-            <section id="work" className="flex scroll-mt-8 flex-col gap-8">
+            <section id="work" className="flex scroll-mt-8 flex-col gap-6">
                 <h2 className="text-2xl font-bold">{sections.work.label}</h2>
                 <EntryCards section="work" />
             </section>
             {/* Freelance */}
-            <section id="freelance" className="flex scroll-mt-8 flex-col gap-8">
+            <section id="freelance" className="flex scroll-mt-8 flex-col gap-6">
                 <h2 className="text-2xl font-bold">{sections.freelance.label}</h2>
                 <EntryCards section="freelance" />
             </section>
             {/* Education */}
-            <section id="education" className="flex scroll-mt-8 flex-col gap-8">
+            <section id="education" className="flex scroll-mt-8 flex-col gap-6">
                 <h2 className="text-2xl font-bold">{sections.education.label}</h2>
                 <EntryCards section="education" />
             </section>
             {/* Projects */}
-            <section id="projects" className="flex scroll-mt-8 flex-col gap-8">
+            <section id="projects" className="flex scroll-mt-8 flex-col gap-6">
                 <h2 className="text-2xl font-bold">{sections.projects.label}</h2>
-                <EntryCards section="projects" />
-                <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link group inline-flex w-fit items-center gap-1.5 text-[#4177BD]"
-                >
-                    More on GitHub
-                    <ArrowUpRight
-                        aria-hidden="true"
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                    <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                <div className="flex flex-col gap-4">
+                    <EntryCards section="projects" />
+                    <a
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link group inline-flex w-fit items-center gap-1.5 text-[#4177BD]"
+                    >
+                        More on GitHub
+                        <ArrowUpRight
+                            aria-hidden="true"
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                        <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                </div>
             </section>
             {/* Writing */}
             {posts.length > 0 && (
-                <section className="flex flex-col gap-8">
+                <section className="flex flex-col gap-6">
                     <h2 className="text-2xl font-bold">Writing</h2>
-                    <div className="flex flex-col gap-2">
-                        {posts.slice(0, 3).map((post) => (
-                            <Card
-                                key={post.slug}
-                                title={post.title}
-                                description={post.description}
-                                href={`/blog/${post.slug}`}
-                                date={formatDate(post.date)}
+                    <div className="flex flex-col gap-4">
+                        <div className="flex flex-col gap-2">
+                            {posts.slice(0, 3).map((post) => (
+                                <Card
+                                    key={post.slug}
+                                    title={post.title}
+                                    description={post.description}
+                                    href={`/blog/${post.slug}`}
+                                    date={formatDate(post.date)}
+                                />
+                            ))}
+                        </div>
+                        <a href="/blog" className="link group inline-flex w-fit items-center gap-1.5 text-[#4177BD]">
+                            All posts
+                            <ArrowRight
+                                aria-hidden="true"
+                                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                             />
-                        ))}
+                        </a>
                     </div>
-                    <a href="/blog" className="link group inline-flex w-fit items-center gap-1.5 text-[#4177BD]">
-                        All posts
-                        <ArrowRight
-                            aria-hidden="true"
-                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                        />
-                    </a>
                 </section>
             )}
             {/* Contact */}
@@ -153,7 +157,7 @@ function Home() {
                 <SparklesText sparklesCount={5} seed={2} className="text-6xl font-bold">
                     <h2 className="self-center text-6xl font-bold">Say hi</h2>
                 </SparklesText>
-                <p className="text-2xl">
+                <p className="text-xl text-pretty sm:text-2xl">
                     Have a project in mind, a role to fill, or just want to talk about anime? Message me on{" "}
                     <a className="link text-[#4177BD]" href={linkedinUrl}>
                         LinkedIn

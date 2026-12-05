@@ -55,7 +55,7 @@ function EntryCards({ section }: { section: Section }) {
 function ArabicHome() {
     return (
         // `relative z-10` keeps the content above Jinx's monkey, which sits in the corner behind it
-        <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-16 px-6 pt-16 pb-32 md:pt-36 md:pb-44">
+        <main className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col gap-16 px-6 pt-16 pb-32 md:pt-36 md:pb-44 lg:pb-28">
             {/* Hero */}
             <section className="flex flex-col-reverse items-center justify-between gap-6 sm:flex-row">
                 <div className="flex flex-col gap-3 md:max-w-[75%]">
@@ -74,7 +74,7 @@ function ArabicHome() {
                             />
                         </SparklesText>
                     </div>
-                    <p className="text-2xl leading-relaxed">{resumeAr.description}</p>
+                    <p className="text-2xl leading-relaxed text-pretty">{resumeAr.description}</p>
                 </div>
                 {/* A fixed size: 156px wide next to the text, 223px on phones */}
                 <div className="relative h-[170px] w-[223px] shrink-0 sm:w-[156px]">
@@ -89,49 +89,51 @@ function ArabicHome() {
                 </div>
             </section>
             {/* Skills */}
-            <section className="flex flex-col gap-8">
+            <section className="flex flex-col gap-6">
                 <h2 className="text-2xl font-bold">{resumeAr.sections.skills}</h2>
                 <Skills labels={resumeAr.skillGroups} />
             </section>
             {/* Work Experience */}
-            <section className="flex flex-col gap-8">
+            <section className="flex flex-col gap-6">
                 <h2 className="text-2xl font-bold">{resumeAr.sections.work}</h2>
                 <EntryCards section="work" />
             </section>
             {/* Freelance */}
-            <section className="flex flex-col gap-8">
+            <section className="flex flex-col gap-6">
                 <h2 className="text-2xl font-bold">{resumeAr.sections.freelance}</h2>
                 <EntryCards section="freelance" />
             </section>
             {/* Education */}
-            <section className="flex flex-col gap-8">
+            <section className="flex flex-col gap-6">
                 <h2 className="text-2xl font-bold">{resumeAr.sections.education}</h2>
                 <EntryCards section="education" />
             </section>
             {/* Projects */}
-            <section className="flex flex-col gap-8">
+            <section className="flex flex-col gap-6">
                 <h2 className="text-2xl font-bold">{resumeAr.sections.projects}</h2>
-                <EntryCards section="projects" />
-                <a
-                    href={githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link group inline-flex w-fit items-center gap-1.5 text-[#4177BD]"
-                >
-                    المزيد على GitHub
-                    <ArrowUpRight
-                        aria-hidden="true"
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                    />
-                    <span className="sr-only">(يفتح في نافذة جديدة)</span>
-                </a>
+                <div className="flex flex-col gap-4">
+                    <EntryCards section="projects" />
+                    <a
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link group inline-flex w-fit items-center gap-1.5 text-[#4177BD]"
+                    >
+                        المزيد على GitHub
+                        <ArrowUpRight
+                            aria-hidden="true"
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                        />
+                        <span className="sr-only">(يفتح في نافذة جديدة)</span>
+                    </a>
+                </div>
             </section>
             {/* Contact */}
             <section className="flex flex-col gap-8 text-center">
                 <SparklesText sparklesCount={5} seed={2} className="text-6xl font-bold">
                     <h2 className="self-center text-6xl leading-normal font-bold">تواصل معي</h2>
                 </SparklesText>
-                <p className="text-2xl leading-relaxed">
+                <p className="text-xl leading-relaxed text-pretty sm:text-2xl">
                     لديك مشروع، أو فرصة عمل، أو تريد الحديث عن الأنمي؟{" "}
                     <a className="link text-[#4177BD]" href="/ar/contact">
                         اكتب لي رسالة

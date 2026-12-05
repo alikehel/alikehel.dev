@@ -23,7 +23,7 @@ export const Route = createFileRoute("/uses")({
 function UsesPage() {
     return (
         <Page back={{ href: "/", label: "Home" }} title={title} description={description}>
-            <article className="prose max-w-none prose-invert prose-a:text-[#4177BD]">
+            <article className="prose max-w-xl prose-neutral prose-invert prose-a:font-normal prose-a:text-[#4177BD]">
                 <Uses components={mdxComponents} />
             </article>
         </Page>
