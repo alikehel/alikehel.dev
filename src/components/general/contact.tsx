@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
+import { Mail, Send } from "lucide-react";
+
 import { Page } from "@/components/general/page";
+import { Icons } from "@/components/icons";
 import { resume } from "@/data/resume";
 import type { Lang } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
@@ -34,7 +37,14 @@ const copy = {
         title: "Contact",
         description:
             "Have a project, a role, or an idea for a website or app? Send me a message and I'll get back to you soon.",
+        to: `To: ${resume.name}`,
+        about: "Software Engineer · Cairo, Egypt",
         fields: { name: "Name", contact: "Email or phone", message: "Message" },
+        placeholders: {
+            name: "Your name",
+            contact: "So I can reply to you",
+            message: "A project, a role, or just a hello",
+        },
         send: "Send message",
         direct: (
             <>
@@ -56,7 +66,10 @@ const copy = {
         home: { href: "/ar", label: "الرئيسية" },
         title: "تواصل معي",
         description: "لديك مشروع، أو فرصة عمل، أو فكرة لموقع أو تطبيق؟ اكتب لي رسالة، وسأرد عليك في أقرب وقت.",
+        to: "إلى: علي كحيل",
+        about: "مهندس برمجيات · القاهرة، مصر",
         fields: { name: "الاسم", contact: "البريد الإلكتروني أو رقم الهاتف", message: "الرسالة" },
+        placeholders: { name: "اسمك", contact: "لأتمكن من الرد عليك", message: "مشروع، أو فرصة عمل، أو مجرد تحية" },
         send: "إرسال الرسالة",
         direct: (
             <>
@@ -95,8 +108,12 @@ export function contactResultHead(lang: Lang, result: "sent" | "error") {
     });
 }
 
+// Darker than the card they sit on. The fields take their direction from what's typed (`dir="auto"`), which is left
+// to right while they're empty, so on Arabic pages they're aligned right to keep the placeholders on the right side.
 const fieldClassName =
-    "w-full rounded-xl bg-neutral-900 px-4 py-3 text-base text-white ring-1 ring-neutral-800 transition outline-none focus:ring-2 focus:ring-[#4177BD]";
+    "w-full rounded-xl bg-black px-4 py-3 text-base text-white ring-1 ring-neutral-800 transition outline-none placeholder:text-neutral-500 focus:ring-2 focus:ring-[#4177BD] rtl:text-right";
+
+const directLinkClassName = "link inline-flex items-center gap-1.5 [--link-base:transparent] hover:text-white";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
     return (
@@ -111,55 +128,97 @@ export function ContactPage({ lang }: { lang: Lang }) {
     const t = copy[lang];
     return (
         <Page back={t.home} title={t.title} description={t.description} lang={lang}>
-            <form method="post" action="/api/contact" className="flex flex-col gap-5">
-                <input type="hidden" name="lang" value={lang} />
-                {/* A trap for bots, which fill in every field. People never see it. */}
-                <div hidden aria-hidden="true">
-                    <label>
-                        Website
-                        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
-                    </label>
-                </div>
-                <Field label={t.fields.name}>
-                    <input
-                        type="text"
-                        name="name"
-                        required
-                        maxLength={100}
-                        autoComplete="name"
-                        dir="auto"
-                        className={fieldClassName}
-                    />
-                </Field>
-                <Field label={t.fields.contact}>
-                    <input
-                        type="text"
-                        name="contact"
-                        required
-                        maxLength={200}
-                        autoComplete="email"
-                        dir="auto"
-                        className={fieldClassName}
-                    />
-                </Field>
-                <Field label={t.fields.message}>
-                    <textarea
-                        name="message"
-                        required
-                        maxLength={5000}
-                        rows={6}
-                        dir="auto"
-                        className={cn(fieldClassName, "resize-y")}
-                    />
-                </Field>
-                <button
-                    type="submit"
-                    className="w-full rounded-xl bg-[#4177BD] px-6 py-3 font-semibold text-white transition hover:bg-[#3a6aa8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-fit"
+            <div className="flex flex-col gap-5">
+                {/* A card addressed to me, like a letter */}
+                <form
+                    method="post"
+                    action="/api/contact"
+                    className="flex flex-col gap-5 rounded-2xl bg-neutral-900/70 p-5 ring-1 ring-neutral-800 sm:p-6"
                 >
-                    {t.send}
-                </button>
-            </form>
-            <p className="opacity-80">{t.direct}</p>
+                    <input type="hidden" name="lang" value={lang} />
+                    {/* A trap for bots, which fill in every field. People never see it. */}
+                    <div hidden aria-hidden="true">
+                        <label>
+                            Website
+                            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+                        </label>
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <img
+                            src={resume.avatarUrl}
+                            alt=""
+                            width={48}
+                            height={48}
+                            decoding="async"
+                            className="h-12 w-12 shrink-0 rounded-full object-cover"
+                        />
+                        <div>
+                            <p className="font-semibold">{t.to}</p>
+                            <p className="text-sm text-neutral-400">{t.about}</p>
+                        </div>
+                    </div>
+                    <div className="h-px bg-neutral-800" />
+                    <div className="grid gap-5 sm:grid-cols-2">
+                        <Field label={t.fields.name}>
+                            <input
+                                type="text"
+                                name="name"
+                                required
+                                maxLength={100}
+                                autoComplete="name"
+                                dir="auto"
+                                placeholder={t.placeholders.name}
+                                className={fieldClassName}
+                            />
+                        </Field>
+                        <Field label={t.fields.contact}>
+                            <input
+                                type="text"
+                                name="contact"
+                                required
+                                maxLength={200}
+                                autoComplete="email"
+                                dir="auto"
+                                placeholder={t.placeholders.contact}
+                                className={fieldClassName}
+                            />
+                        </Field>
+                    </div>
+                    <Field label={t.fields.message}>
+                        <textarea
+                            name="message"
+                            required
+                            maxLength={5000}
+                            rows={6}
+                            dir="auto"
+                            placeholder={t.placeholders.message}
+                            className={cn(fieldClassName, "resize-y")}
+                        />
+                    </Field>
+                    <button
+                        type="submit"
+                        className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#4177BD] px-6 py-3 font-semibold text-white transition hover:bg-[#3a6aa8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                        {t.send}
+                        <Send
+                            aria-hidden="true"
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                        />
+                    </button>
+                </form>
+                {/* Or skip the form */}
+                <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-neutral-400">
+                    <a href={`mailto:${email}`} className={directLinkClassName}>
+                        <Mail aria-hidden="true" className="h-4 w-4" />
+                        {/* The address stays left to right inside Arabic text; the icon still comes first */}
+                        <span dir="ltr">{email}</span>
+                    </a>
+                    <a href={linkedinUrl} className={directLinkClassName}>
+                        <Icons.linkedin aria-hidden="true" className="h-4 w-4" />
+                        LinkedIn
+                    </a>
+                </p>
+            </div>
         </Page>
     );
 }
