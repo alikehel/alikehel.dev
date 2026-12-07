@@ -72,7 +72,11 @@ export const Route = createRootRoute({
         links: [
             // In production the CSS is inlined below, which saves a render-blocking request
             ...(import.meta.env.DEV ? [{ rel: "stylesheet", href: appCssUrl }] : []),
-            { rel: "icon", href: "/favicon.ico" },
+            // The SVG stays sharp at any size; the .ico is for browsers without SVG icons, and iPhones use
+            // the apple-touch-icon. sizes="32x32" keeps Chrome from picking the .ico over the SVG.
+            { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+            { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+            { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
             { rel: "alternate", type: "application/rss+xml", title: `${resume.name}'s blog`, href: "/rss.xml" },
         ],
         styles: import.meta.env.DEV ? [] : [{ children: appCss }],
