@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { contactPaths, whatsappUrl } from "@/components/general/contact";
 import { Page } from "@/components/general/page";
@@ -10,7 +10,7 @@ import type { Lang } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-// The page for clients, in English and Arabic: what I build, each with a client's project, how a project goes, what
+// The page for clients, in English and Arabic: what I build, a client's project for each, how a project goes and what
 // the client owns, and how to start one. What it says about a client comes from the client's entry in
 // data/resume.tsx. No prices: the contact form asks for a rough budget instead.
 
@@ -47,7 +47,9 @@ const copy = {
             "I build websites and web apps for businesses and individuals. Here's some of my client work, and how a project with me goes.",
         hero: { start: "Start a project", resume: "Resume" },
         newTab: "(opens in a new tab)",
-        examplesTitle: "What I build",
+        servicesTitle: "What I build",
+        projectsTitle: "Client projects",
+        example: (name: string) => `Example: ${name}`,
         labels: { problem: "The problem", did: "What I did", result: "The result" },
         visit: (host: string) => `Visit ${host}`,
         details: "More about this project",
@@ -125,7 +127,9 @@ const copy = {
             "أبني مواقع وتطبيقات ويب للشركات والأفراد. هنا بعض ما بنيته لعملائي، وكيف يسير العمل على مشروعك معي.",
         hero: { start: "ابدأ مشروعك", resume: "السيرة الذاتية" },
         newTab: "(يفتح في نافذة جديدة)",
-        examplesTitle: "ما أبنيه",
+        servicesTitle: "ما أبنيه",
+        projectsTitle: "مشاريع لعملائي",
+        example: (name: string) => `مثال: ${name}`,
         labels: { problem: "المشكلة", did: "ما قمت به", result: "النتيجة" },
         visit: (host: string) => `زيارة ${host}`,
         details: "المزيد عن المشروع (بالإنجليزية)",
@@ -215,7 +219,9 @@ const buttonClassName =
 const primaryButtonClassName = cn(buttonClassName, "bg-[#4177BD] hover:bg-[#3a6aa8]");
 const secondaryButtonClassName = cn(buttonClassName, "bg-neutral-900 ring-1 ring-neutral-800 hover:bg-neutral-800");
 
-const linkClassName = "link group inline-flex w-fit items-center gap-1.5 text-[#4177BD]";
+// The ::before stretches the tap area to 44px tall without moving the underline or the layout
+const linkClassName =
+    "link group relative inline-flex w-fit items-center gap-1.5 text-[#4177BD] before:absolute before:inset-x-0 before:-inset-y-2.5";
 
 // Arrows point the way the text reads, and nudge forward on hover
 const arrowClassName =
@@ -240,61 +246,120 @@ export function HeroLinks({ lang, className }: { lang: Lang; className?: string 
     );
 }
 
+/** The way to start a project: the contact form, and WhatsApp once there's a number */
+function StartLinks({ lang, label, className }: { lang: Lang; label: string; className?: string }) {
+    const t = copy[lang];
+    const whatsapp = whatsappUrl(lang, "project");
+    return (
+        <div className={cn("flex flex-wrap gap-3", className)}>
+            <a href={contactPaths[lang]} className={primaryButtonClassName}>
+                {label}
+                <ArrowRight aria-hidden="true" className={arrowClassName} />
+            </a>
+            {whatsapp && (
+                <a href={whatsapp} className={secondaryButtonClassName}>
+                    <Icons.whatsapp aria-hidden="true" className="h-4 w-4" />
+                    {t.start.whatsapp}
+                </a>
+            )}
+        </div>
+    );
+}
+
 const textClassName = "max-w-xl text-pretty leading-7 text-neutral-300";
 
-function ExampleProject({ example, lang, eager }: { example: Example; lang: Lang; eager: boolean }) {
-    const t = copy[lang];
+/** The client's entry under freelance, and its name in the page's language */
+function client(example: Example, lang: Lang) {
     const entry = resume.freelance.find((item) => item.slug === example.slug);
     if (!entry) throw new Error(`No freelance entry called ${example.slug}`);
     const name = lang === "ar" ? (resumeAr.entries[entry.slug]?.title ?? entry.title) : entry.title;
+    return { entry, name };
+}
+
+/** The three kinds of work side by side, each linking down to its client's project */
+function Services({ lang }: { lang: Lang }) {
+    const t = copy[lang];
+    return (
+        <ul className="flex flex-col divide-y divide-neutral-800">
+            {examples[lang].map((example) => (
+                <li
+                    key={example.slug}
+                    className="flex flex-col gap-2 py-6 first:pt-0 last:pb-0 sm:grid sm:grid-cols-[12rem_1fr] sm:gap-8"
+                >
+                    <h3 className="text-lg leading-7 font-semibold text-balance">{example.service}</h3>
+                    <div className="flex flex-col gap-3">
+                        <p className={textClassName}>{example.pitch}</p>
+                        <a href={`#${example.slug}`} className={linkClassName}>
+                            {t.example(client(example, lang).name)}
+                            <ArrowDown
+                                aria-hidden="true"
+                                className="h-4 w-4 transition-transform group-hover:translate-y-0.5"
+                            />
+                        </a>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+function Project({ example, lang }: { example: Example; lang: Lang }) {
+    const t = copy[lang];
+    const { entry, name } = client(example, lang);
     const host = new URL(example.url).hostname;
     const image = `/work-with-me/${example.image}`;
+    // The result is what a client cares about most, so it's the brightest row
     const rows = [
-        [t.labels.problem, example.problem],
-        [t.labels.did, example.did],
-        [t.labels.result, example.result],
+        { label: t.labels.problem, text: example.problem, strong: false },
+        { label: t.labels.did, text: example.did, strong: false },
+        { label: t.labels.result, text: example.result, strong: true },
     ];
 
     return (
-        <article className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-bold">{example.service}</h3>
-                <p className={textClassName}>{example.pitch}</p>
-            </div>
-            <img
-                src={`${image}-1440.webp`}
-                srcSet={`${image}-720.webp 720w, ${image}-1440.webp 1440w`}
-                // The column is 720px wide, less on phones
-                sizes="(min-width: 768px) 720px, calc(100vw - 3rem)"
-                alt={t.screenshot(host)}
-                width={1440}
-                height={810}
-                // The first one can be in view when the page opens, and is often its largest element
-                loading={eager ? undefined : "lazy"}
-                fetchPriority={eager ? "high" : undefined}
-                decoding="async"
-                className="h-auto w-full rounded-xl ring-1 ring-neutral-800"
-            />
-            <div className="flex items-center gap-3">
+        <article id={example.slug} className="flex scroll-mt-8 flex-col gap-6 py-10 first:pt-0 last:pb-0">
+            <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                    <img
+                        src={entry.logoUrl}
+                        alt=""
+                        width={48}
+                        height={48}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-12 w-12 shrink-0 rounded-xl"
+                    />
+                    <div className="flex min-w-0 flex-col">
+                        <h3 className="text-xl font-bold">{name}</h3>
+                        <p className="text-sm text-pretty text-neutral-400">{example.about}</p>
+                    </div>
+                </div>
                 <img
-                    src={entry.logoUrl}
-                    alt=""
-                    width={48}
-                    height={48}
+                    src={`${image}-1440.webp`}
+                    srcSet={`${image}-720.webp 720w, ${image}-1440.webp 1440w`}
+                    // The column is 720px wide, less on phones
+                    sizes="(min-width: 768px) 720px, calc(100vw - 3rem)"
+                    alt={t.screenshot(host)}
+                    width={1440}
+                    height={810}
                     loading="lazy"
                     decoding="async"
-                    className="h-12 w-12 shrink-0 rounded-xl"
+                    className="h-auto w-full rounded-xl ring-1 ring-neutral-800"
                 />
-                <div className="flex min-w-0 flex-col">
-                    <p className="font-semibold">{name}</p>
-                    <p className="text-sm text-pretty text-neutral-400">{example.about}</p>
-                </div>
             </div>
             <dl className="flex max-w-xl flex-col gap-4">
-                {rows.map(([label, text]) => (
+                {rows.map(({ label, text, strong }) => (
                     <div key={label} className="flex flex-col gap-1 sm:grid sm:grid-cols-[7rem_1fr] sm:gap-6">
-                        <dt className="text-sm font-semibold text-neutral-400 sm:leading-7">{label}</dt>
-                        <dd className="leading-7 text-pretty text-neutral-300">{text}</dd>
+                        <dt
+                            className={cn(
+                                "text-sm font-semibold sm:leading-7",
+                                strong ? "text-white" : "text-neutral-400",
+                            )}
+                        >
+                            {label}
+                        </dt>
+                        <dd className={cn("leading-7 text-pretty", strong ? "text-white" : "text-neutral-300")}>
+                            {text}
+                        </dd>
                     </div>
                 ))}
             </dl>
@@ -310,7 +375,7 @@ function ExampleProject({ example, lang, eager }: { example: Example; lang: Lang
                     </figcaption>
                 </figure>
             )}
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <div className="flex flex-wrap gap-x-6 gap-y-5">
                 <a href={example.url} target="_blank" rel="noopener noreferrer" className={linkClassName}>
                     {t.visit(host)}
                     <ArrowUpRight aria-hidden="true" className={outArrowClassName} />
@@ -327,15 +392,24 @@ function ExampleProject({ example, lang, eager }: { example: Example; lang: Lang
 
 export function WorkWithMePage({ lang }: { lang: Lang }) {
     const t = copy[lang];
-    const whatsapp = whatsappUrl(lang, "project");
     return (
-        <Page back={t.home} title={t.title} description={t.description} lang={lang}>
-            <div className="flex flex-col gap-16">
+        <Page
+            back={t.home}
+            title={t.title}
+            description={t.description}
+            meta={<StartLinks lang={lang} label={t.hero.start} className="pt-3" />}
+            lang={lang}
+        >
+            <div className="flex flex-col gap-24">
                 <section className="flex flex-col gap-6">
-                    <h2 className="text-2xl font-bold">{t.examplesTitle}</h2>
-                    <div className="flex flex-col gap-12">
-                        {examples[lang].map((example, index) => (
-                            <ExampleProject key={example.slug} example={example} lang={lang} eager={index === 0} />
+                    <h2 className="text-2xl font-bold">{t.servicesTitle}</h2>
+                    <Services lang={lang} />
+                </section>
+                <section className="flex flex-col gap-6">
+                    <h2 className="text-2xl font-bold">{t.projectsTitle}</h2>
+                    <div className="flex flex-col divide-y divide-neutral-800">
+                        {examples[lang].map((example) => (
+                            <Project key={example.slug} example={example} lang={lang} />
                         ))}
                     </div>
                 </section>
@@ -357,28 +431,17 @@ export function WorkWithMePage({ lang }: { lang: Lang }) {
                             </li>
                         ))}
                     </ol>
-                </section>
-                <section className="flex flex-col gap-6">
-                    <h2 className="text-2xl font-bold">{t.own.title}</h2>
-                    <p className={textClassName}>{t.own.text}</p>
-                </section>
-                <section className="flex flex-col gap-6">
-                    <h2 className="text-2xl font-bold">{t.start.title}</h2>
-                    <div className="flex flex-col gap-5">
-                        <p className={textClassName}>{t.start.text}</p>
-                        <div className="flex flex-wrap gap-3">
-                            <a href={contactPaths[lang]} className={primaryButtonClassName}>
-                                {t.start.message}
-                                <ArrowRight aria-hidden="true" className={arrowClassName} />
-                            </a>
-                            {whatsapp && (
-                                <a href={whatsapp} className={secondaryButtonClassName}>
-                                    <Icons.whatsapp aria-hidden="true" className="h-4 w-4" />
-                                    {t.start.whatsapp}
-                                </a>
-                            )}
-                        </div>
+                    <div className="flex flex-col gap-2 pt-6">
+                        <h3 className="text-lg leading-7 font-semibold">{t.own.title}</h3>
+                        <p className={textClassName}>{t.own.text}</p>
                     </div>
+                </section>
+                <section className="flex flex-col gap-6 rounded-2xl bg-neutral-900/70 p-6 ring-1 ring-neutral-800 sm:p-8">
+                    <div className="flex flex-col gap-2">
+                        <h2 className="text-2xl font-bold">{t.start.title}</h2>
+                        <p className={textClassName}>{t.start.text}</p>
+                    </div>
+                    <StartLinks lang={lang} label={t.start.message} />
                 </section>
             </div>
         </Page>
