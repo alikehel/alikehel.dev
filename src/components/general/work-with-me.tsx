@@ -87,7 +87,7 @@ const copy = {
                 problem:
                     "Talabatk was already live and taking orders every day when I took over the backend another developer had built, in February 2026.",
                 did: "As its sole backend engineer, I look after the API, the admin dashboard, the landing page and the servers. I made sign-in safer, built wallets for drivers and vendors, cut the database time on every signed-in request from 163 ms to 41 ms, started a test suite from zero, and set up a staging copy of production to try changes on first.",
-                result: "Talabatk handles about 100k requests a day from signed-in users and has passed 100k orders. I still run its backend.",
+                result: "Talabatk handles about 100k requests a day from signed-in users and has passed 100k orders. I still run its backend, and every release goes through staging first.",
             },
         ],
         steps: {
@@ -165,7 +165,7 @@ const copy = {
                 problem:
                     "كانت طلباتك تعمل وتستقبل الطلبات كل يوم عندما استلمت في فبراير 2026 النظام الخلفي الذي بناه مطوّر آخر.",
                 did: "بصفتي المهندس الوحيد للنظام الخلفي، أتولى الـ API ولوحة التحكم والموقع التعريفي والخوادم. جعلت تسجيل الدخول أكثر أمانًا، وبنيت محافظ للسائقين والتجار، وخفّضت وقت قاعدة البيانات في كل طلب لمستخدم مسجّل من 163 إلى 41 ملّي ثانية، وبدأت مجموعة اختبارات من الصفر، وأنشأت نسخة تجريبية من بيئة الإنتاج تُجرَّب عليها التغييرات أولًا.",
-                result: "تستقبل منصة طلباتك نحو 100 ألف طلب يوميًا من مستخدمين مسجّلين، وتجاوزت 100 ألف طلبية. وما زلت أدير نظامها الخلفي.",
+                result: "تستقبل منصة طلباتك نحو 100 ألف طلب يوميًا من مستخدمين مسجّلين، وتجاوزت 100 ألف طلبية. وما زلت أدير نظامها الخلفي، وكل إصدار يمر على النسخة التجريبية أولًا.",
             },
         ],
         steps: {
