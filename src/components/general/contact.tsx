@@ -42,7 +42,7 @@ const copy = {
         description:
             "Have a project, a role, or an idea for a website or app? Send me a message and I'll reply within a day.",
         to: `To: ${resume.name}`,
-        about: "Software Engineer · Cairo, Egypt",
+        about: "Software Engineer",
         fields: { name: "Name", contact: "Email or phone", budget: "Rough budget", message: "Message" },
         optional: "(optional)",
         placeholders: {
@@ -87,7 +87,7 @@ const copy = {
         title: "تواصل معي",
         description: "لديك مشروع، أو فرصة عمل، أو فكرة لموقع أو تطبيق؟ اكتب لي رسالة، وسأرد عليك خلال يوم.",
         to: "إلى: علي كحيل",
-        about: "مهندس برمجيات · القاهرة، مصر",
+        about: "مهندس برمجيات",
         fields: {
             name: "الاسم",
             contact: "البريد الإلكتروني أو رقم الهاتف",
