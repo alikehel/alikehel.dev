@@ -44,7 +44,7 @@ const copy = {
         home: { href: "/", label: "Home" },
         title: "Work with me",
         description:
-            "I build websites and web apps for businesses, in Arabic and English. Here's some of my client work, and how a project with me goes.",
+            "I build websites and web apps for businesses and individuals. Here's some of my client work, and how a project with me goes.",
         hero: { start: "Start a project", resume: "Resume" },
         newTab: "(opens in a new tab)",
         examplesTitle: "What I build",
@@ -122,7 +122,7 @@ const copy = {
         home: { href: "/ar", label: "الرئيسية" },
         title: "لنعمل معًا",
         description:
-            "أبني مواقع وتطبيقات ويب للشركات، بالعربية والإنجليزية. هنا بعض ما بنيته لعملائي، وكيف يسير العمل على مشروعك معي.",
+            "أبني مواقع وتطبيقات ويب للشركات والأفراد. هنا بعض ما بنيته لعملائي، وكيف يسير العمل على مشروعك معي.",
         hero: { start: "ابدأ مشروعك", resume: "السيرة الذاتية" },
         newTab: "(يفتح في نافذة جديدة)",
         examplesTitle: "ما أبنيه",

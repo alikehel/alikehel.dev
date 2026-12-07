@@ -41,35 +41,7 @@ export const resume = {
         <strong key={"role"} className="font-bold text-[#4177BD]">
             Software Engineer
         </strong>,
-        ". I build websites and web apps for businesses, in Arabic and English.",
-    ],
-    /** The smaller line under the description */
-    hobbies: [
-        "Outside work, I love watching ",
-        // Each picture stays on the same line as its word
-        <span key={"anime"} className="whitespace-nowrap">
-            <img
-                className="mr-0.5 inline-block max-h-[1.3rem] max-w-[1.3rem] rounded-full border-2 border-[#4177BD] bg-white object-cover"
-                src={"/other/hxh.jpg"}
-                // Decorative: the word next to it says what it is. Alt text here would end up in search snippets.
-                alt=""
-                width={64}
-                height={64}
-            />
-            <span className="text-[#4177BD]">anime</span>
-        </span>,
-        " and playing ",
-        <span key={"games"} className="whitespace-nowrap">
-            <img
-                className="mr-0.5 inline-block max-h-[1.3rem] max-w-[1.3rem] rounded-full border-2 border-[#4177BD] bg-white object-cover"
-                src={"/other/r6s.jpg"}
-                alt=""
-                width={64}
-                height={64}
-            />
-            <span className="text-[#4177BD]">games</span>
-        </span>,
-        ".",
+        ". I build websites and web apps for businesses and individuals.",
     ],
     avatarUrl: "/me.webp",
     /** Skills by group, based on the projects I've worked on. The logos are in public/skills. */

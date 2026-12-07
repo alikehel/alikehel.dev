@@ -76,7 +76,6 @@ function ArabicHome() {
                         </SparklesText>
                     </div>
                     <p className="text-2xl leading-relaxed text-pretty">{resumeAr.description}</p>
-                    <p className="text-lg leading-relaxed text-pretty text-neutral-300">{resumeAr.hobbies}</p>
                     <HeroLinks lang="ar" className="pt-3" />
                 </div>
                 {/* A fixed size: 156px wide next to the text, 223px on phones */}

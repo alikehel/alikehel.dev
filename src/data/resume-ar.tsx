@@ -1,8 +1,5 @@
 // The Arabic version of the home page's text. Logos, technologies, dates and links come from resume.tsx.
 
-const imageClassName =
-    "me-0.5 inline-block max-h-[1.3rem] max-w-[1.3rem] rounded-full border-2 border-[#4177BD] bg-white object-cover";
-
 const types: Record<string, string> = {
     "Full-time": "دوام كامل",
     "Contract, part-time": "عقد، دوام جزئي",
@@ -21,21 +18,7 @@ export const resumeAr = {
         <strong key={"role"} className="font-bold text-[#4177BD]">
             مهندس برمجيات
         </strong>,
-        ". أبني مواقع وتطبيقات ويب للشركات، بالعربية والإنجليزية.",
-    ],
-    hobbies: [
-        "في وقت فراغي، أحب مشاهدة ",
-        // Decorative: the word next to it says what it is. Each picture stays on the same line as its word.
-        <span key={"anime"} className="whitespace-nowrap">
-            <img className={imageClassName} src={"/other/hxh.jpg"} alt="" width={64} height={64} />
-            <span className="text-[#4177BD]">الأنمي</span>
-        </span>,
-        " ولعب ",
-        <span key={"games"} className="whitespace-nowrap">
-            <img className={imageClassName} src={"/other/r6s.jpg"} alt="" width={64} height={64} />
-            <span className="text-[#4177BD]">ألعاب الفيديو</span>
-        </span>,
-        ".",
+        ". أبني مواقع وتطبيقات ويب للشركات والأفراد.",
     ],
     sections: {
         skills: "المهارات",
