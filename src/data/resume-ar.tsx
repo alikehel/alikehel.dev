@@ -21,7 +21,10 @@ export const resumeAr = {
         <strong key={"role"} className="font-bold text-[#4177BD]">
             مهندس برمجيات
         </strong>,
-        ". أبني مواقع وتطبيقات ويب للشركات، بالعربية والإنجليزية. وأحب مشاهدة ",
+        ". أبني مواقع وتطبيقات ويب للشركات، بالعربية والإنجليزية.",
+    ],
+    hobbies: [
+        "في وقت فراغي، أحب مشاهدة ",
         // Decorative: the word next to it says what it is. Each picture stays on the same line as its word.
         <span key={"anime"} className="whitespace-nowrap">
             <img className={imageClassName} src={"/other/hxh.jpg"} alt="" width={64} height={64} />

@@ -73,6 +73,7 @@ function Home() {
                         </SparklesText>
                     </div>
                     <p className="text-2xl text-pretty">{resume.description}</p>
+                    <p className="text-lg text-pretty text-neutral-300">{resume.hobbies}</p>
                     <HeroLinks lang="en" className="pt-3" />
                 </div>
                 {/* A fixed size: 156px wide next to the text, 223px on phones. Left to flex, the text next to it
