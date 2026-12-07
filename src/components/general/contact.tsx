@@ -14,6 +14,10 @@ import { cn } from "@/lib/utils";
 
 export const contactPaths = { en: "/contact", ar: "/ar/contact" };
 
+// What the visitor needs, picked on the form. All optional; the email names the choice (see needLabel).
+const needs = ["website", "web-app", "takeover", "other"] as const;
+type Need = (typeof needs)[number];
+
 const email = resume.contact.social.find((item) => item.name === "Email")?.url.replace("mailto:", "") ?? "";
 const linkedinUrl = resume.contact.social.find((item) => item.name === "LinkedIn")?.url;
 
@@ -36,17 +40,32 @@ const copy = {
         home: { href: "/", label: "Home" },
         title: "Contact",
         description:
-            "Have a project, a role, or an idea for a website or app? Send me a message and I'll get back to you soon.",
+            "Have a project, a role, or an idea for a website or app? Send me a message and I'll reply within a day.",
         to: `To: ${resume.name}`,
         about: "Software Engineer · Cairo, Egypt",
-        fields: { name: "Name", contact: "Email or phone", message: "Message" },
+        fields: { name: "Name", contact: "Email or phone", budget: "Rough budget", message: "Message" },
+        optional: "(optional)",
         placeholders: {
             name: "Your name",
             contact: "So I can reply to you",
+            budget: "A rough amount, in any currency",
             message: "A project, a role, or just a hello",
+        },
+        need: {
+            label: "What do you need?",
+            options: {
+                website: "A website",
+                "web-app": "A web app or backend",
+                takeover: "Fixing or taking over a system",
+                other: "Something else",
+            } satisfies Record<Need, string>,
         },
         send: "Send message",
         sending: "Sending…",
+        whatsapp: {
+            hello: "Hi Ali, I found you on alikehel.dev.",
+            project: "Hi Ali, I found you on alikehel.dev and I'd like to talk about a project.",
+        },
         direct: (
             <>
                 Or email me at {emailLink}, or message me on {linkedinLink}.
@@ -54,7 +73,7 @@ const copy = {
         ),
         sent: {
             title: "Message sent",
-            description: "Thanks for reaching out. I'll get back to you soon.",
+            description: "Thanks for reaching out. I'll reply within a day.",
         },
         error: {
             title: "Your message wasn't sent",
@@ -66,13 +85,37 @@ const copy = {
         name: "علي كحيل",
         home: { href: "/ar", label: "الرئيسية" },
         title: "تواصل معي",
-        description: "لديك مشروع، أو فرصة عمل، أو فكرة لموقع أو تطبيق؟ اكتب لي رسالة، وسأرد عليك في أقرب وقت.",
+        description: "لديك مشروع، أو فرصة عمل، أو فكرة لموقع أو تطبيق؟ اكتب لي رسالة، وسأرد عليك خلال يوم.",
         to: "إلى: علي كحيل",
         about: "مهندس برمجيات · القاهرة، مصر",
-        fields: { name: "الاسم", contact: "البريد الإلكتروني أو رقم الهاتف", message: "الرسالة" },
-        placeholders: { name: "اسمك", contact: "لأتمكن من الرد عليك", message: "مشروع، أو فرصة عمل، أو مجرد تحية" },
+        fields: {
+            name: "الاسم",
+            contact: "البريد الإلكتروني أو رقم الهاتف",
+            budget: "الميزانية التقريبية",
+            message: "الرسالة",
+        },
+        optional: "(اختياري)",
+        placeholders: {
+            name: "اسمك",
+            contact: "لأتمكن من الرد عليك",
+            budget: "مبلغ تقريبي، بأي عملة",
+            message: "مشروع، أو فرصة عمل، أو مجرد تحية",
+        },
+        need: {
+            label: "ما الذي تحتاجه؟",
+            options: {
+                website: "موقع",
+                "web-app": "تطبيق ويب أو نظام خلفي",
+                takeover: "إصلاح نظام قائم أو استلامه",
+                other: "شيء آخر",
+            } satisfies Record<Need, string>,
+        },
         send: "إرسال الرسالة",
         sending: "جارٍ الإرسال…",
+        whatsapp: {
+            hello: "مرحبًا علي، وصلت إليك من موقعك alikehel.dev.",
+            project: "مرحبًا علي، وصلت إليك من موقعك alikehel.dev، وأود أن أحدثك عن مشروع.",
+        },
         direct: (
             <>
                 أو راسلني مباشرة على {emailLink}، أو على {linkedinLink}.
@@ -80,7 +123,7 @@ const copy = {
         ),
         sent: {
             title: "تم إرسال رسالتك",
-            description: "شكرًا لتواصلك معي، سأرد عليك في أقرب وقت.",
+            description: "شكرًا لتواصلك معي، سأرد عليك خلال يوم.",
         },
         error: {
             title: "لم تُرسَل رسالتك",
@@ -110,6 +153,18 @@ export function contactResultHead(lang: Lang, result: "sent" | "error") {
     });
 }
 
+/** The need picked on the form, in English for the email. Undefined when nothing, or something unknown, was sent. */
+export function needLabel(value: string) {
+    const need = needs.find((option) => option === value);
+    return need && copy.en.need.options[need];
+}
+
+/** A WhatsApp chat with me, with a first message typed in. Undefined while data/resume.tsx has no number. */
+export function whatsappUrl(lang: Lang, topic: "hello" | "project") {
+    const number = resume.contact.whatsapp;
+    return number ? `https://wa.me/${number}?text=${encodeURIComponent(copy[lang].whatsapp[topic])}` : undefined;
+}
+
 // Darker than the card they sit on. The fields take their direction from what's typed (`dir="auto"`), which is left
 // to right while they're empty, so on Arabic pages they're aligned right to keep the placeholders on the right side.
 const fieldClassName =
@@ -137,10 +192,14 @@ addEventListener("pageshow", (event) => {
 });
 }`;
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+const labelClassName = "text-sm font-semibold text-neutral-300";
+
+function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
     return (
         <label className="flex flex-col gap-2">
-            <span className="text-sm font-semibold text-neutral-300">{label}</span>
+            <span className={labelClassName}>
+                {label} {hint && <span className="font-normal text-neutral-400">{hint}</span>}
+            </span>
             {children}
         </label>
     );
@@ -148,6 +207,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 
 export function ContactPage({ lang }: { lang: Lang }) {
     const t = copy[lang];
+    const whatsapp = whatsappUrl(lang, "hello");
     return (
         <Page back={t.home} title={t.title} description={t.description} lang={lang}>
             <div className="flex flex-col gap-5">
@@ -207,6 +267,34 @@ export function ContactPage({ lang }: { lang: Lang }) {
                             />
                         </Field>
                     </div>
+                    {/* Radio buttons drawn as chips; the chosen one turns blue */}
+                    <fieldset>
+                        <legend className={cn(labelClassName, "mb-2")}>
+                            {t.need.label} <span className="font-normal text-neutral-400">{t.optional}</span>
+                        </legend>
+                        <div className="flex flex-wrap gap-2">
+                            {needs.map((need) => (
+                                <label
+                                    key={need}
+                                    className="cursor-pointer rounded-full bg-black px-4 py-2.5 text-sm text-neutral-300 ring-1 ring-neutral-800 transition select-none hover:text-white hover:ring-neutral-600 has-checked:bg-[#4177BD]/20 has-checked:text-white has-checked:ring-[#4177BD] has-focus-visible:ring-2 has-focus-visible:ring-white"
+                                >
+                                    <input type="radio" name="need" value={need} className="sr-only" />
+                                    {t.need.options[need]}
+                                </label>
+                            ))}
+                        </div>
+                    </fieldset>
+                    <Field label={t.fields.budget} hint={t.optional}>
+                        <input
+                            type="text"
+                            name="budget"
+                            maxLength={100}
+                            autoComplete="off"
+                            dir="auto"
+                            placeholder={t.placeholders.budget}
+                            className={fieldClassName}
+                        />
+                    </Field>
                     <Field label={t.fields.message}>
                         <textarea
                             name="message"
@@ -238,6 +326,12 @@ export function ContactPage({ lang }: { lang: Lang }) {
                 <script dangerouslySetInnerHTML={{ __html: sendingScript }} />
                 {/* Or skip the form */}
                 <p className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-neutral-400">
+                    {whatsapp && (
+                        <a href={whatsapp} className={directLinkClassName}>
+                            <Icons.whatsapp aria-hidden="true" className="h-4 w-4" />
+                            WhatsApp
+                        </a>
+                    )}
                     <a href={`mailto:${email}`} className={directLinkClassName}>
                         <Mail aria-hidden="true" className="h-4 w-4" />
                         {/* The address stays left to right inside Arabic text; the icon still comes first */}

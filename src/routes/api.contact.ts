@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { needLabel } from "@/components/general/contact";
 import { resume } from "@/data/resume";
 
 // Receives the contact form (components/general/contact.tsx), emails it to me through Cloudflare Email Routing,
@@ -36,6 +37,9 @@ export const Route = createFileRoute("/api/contact")({
                 const contact = singleLine(field(form, "contact", 200));
                 const message = field(form, "message", 5000);
                 if (!name || !contact || !message) return redirect("error");
+                // Both optional: what they need (one of the form's choices) and a rough budget
+                const need = needLabel(field(form, "need", 20));
+                const budget = singleLine(field(form, "budget", 100));
 
                 const { env } = await import("cloudflare:workers");
                 const visitor = request.headers.get("cf-connecting-ip") ?? "unknown";
@@ -50,10 +54,12 @@ export const Route = createFileRoute("/api/contact")({
                         from: { email: "contact@alikehel.dev", name: "alikehel.dev" },
                         // Replying to the email answers the visitor directly
                         ...(isEmail ? { replyTo: contact } : {}),
-                        subject: `Message from ${name}`,
+                        subject: need ? `Message from ${name}: ${need}` : `Message from ${name}`,
                         text: [
                             `Name: ${name}`,
                             `Email or phone: ${contact}`,
+                            ...(need ? [`Needs: ${need}`] : []),
+                            ...(budget ? [`Budget: ${budget}`] : []),
                             `Sent from: alikehel.dev${page}`,
                             ...(country ? [`Country: ${country}`] : []),
                             "",

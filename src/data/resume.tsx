@@ -127,6 +127,9 @@ export const resume = {
         },
     ],
     contact: {
+        /** WhatsApp number in international format, digits only (country code first, no + or leading zero).
+         * While it's empty, the WhatsApp buttons are left out. */
+        whatsapp: "",
         social: [
             {
                 name: "GitHub",
