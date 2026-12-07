@@ -6,6 +6,7 @@ const imageClassName =
 const types: Record<string, string> = {
     "Full-time": "دوام كامل",
     "Contract, part-time": "عقد، دوام جزئي",
+    "Part-time": "دوام جزئي",
     Contract: "عقد",
 };
 
@@ -59,6 +60,11 @@ export const resumeAr = {
             subtitle: "مهندس برمجيات",
             summary:
                 "منصة لتوصيل الطعام في فلسطين: نحو 100 ألف طلب يوميًا من مستخدمين مسجّلين، وأكثر من 100 ألف طلبية حتى الآن، في ست مدن.",
+        },
+        "etqan-cnc": {
+            title: "إتقان CNC",
+            subtitle: "مهندس برمجيات",
+            summary: "شركة مصرية تبيع ماكينات الليزر وCNC وتركّبها وتقدّم صيانتها.",
         },
         studygo: {
             subtitle: "مهندس برمجيات",
