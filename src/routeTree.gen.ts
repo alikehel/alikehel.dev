@@ -15,8 +15,10 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as UsesRouteImport } from './routes/uses'
+import { Route as WorkWithMeRouteImport } from './routes/work-with-me'
 import { Route as ApiContactRouteImport } from './routes/api.contact'
 import { Route as ArContactRouteImport } from './routes/ar_.contact'
+import { Route as ArWorkWithMeRouteImport } from './routes/ar_.work-with-me'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as ContactErrorRouteImport } from './routes/contact_.error'
 import { Route as ContactSentRouteImport } from './routes/contact_.sent'
@@ -57,6 +59,11 @@ const UsesRoute = UsesRouteImport.update({
   path: '/uses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkWithMeRoute = WorkWithMeRouteImport.update({
+  id: '/work-with-me',
+  path: '/work-with-me',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiContactRoute = ApiContactRouteImport.update({
   id: '/api/contact',
   path: '/api/contact',
@@ -65,6 +72,11 @@ const ApiContactRoute = ApiContactRouteImport.update({
 const ArContactRoute = ArContactRouteImport.update({
   id: '/ar_/contact',
   path: '/ar/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArWorkWithMeRoute = ArWorkWithMeRouteImport.update({
+  id: '/ar_/work-with-me',
+  path: '/ar/work-with-me',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
@@ -120,8 +132,10 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/uses': typeof UsesRoute
+  '/work-with-me': typeof WorkWithMeRoute
   '/api/contact': typeof ApiContactRoute
   '/ar/contact': typeof ArContactRoute
+  '/ar/work-with-me': typeof ArWorkWithMeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/contact/error': typeof ContactErrorRoute
   '/contact/sent': typeof ContactSentRoute
@@ -139,8 +153,10 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/uses': typeof UsesRoute
+  '/work-with-me': typeof WorkWithMeRoute
   '/api/contact': typeof ApiContactRoute
   '/ar/contact': typeof ArContactRoute
+  '/ar/work-with-me': typeof ArWorkWithMeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/contact/error': typeof ContactErrorRoute
   '/contact/sent': typeof ContactSentRoute
@@ -159,8 +175,10 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/uses': typeof UsesRoute
+  '/work-with-me': typeof WorkWithMeRoute
   '/api/contact': typeof ApiContactRoute
   '/ar_/contact': typeof ArContactRoute
+  '/ar_/work-with-me': typeof ArWorkWithMeRoute
   '/blog_/$slug': typeof BlogSlugRoute
   '/contact_/error': typeof ContactErrorRoute
   '/contact_/sent': typeof ContactSentRoute
@@ -180,8 +198,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/rss.xml'
     | '/uses'
+    | '/work-with-me'
     | '/api/contact'
     | '/ar/contact'
+    | '/ar/work-with-me'
     | '/blog/$slug'
     | '/contact/error'
     | '/contact/sent'
@@ -199,8 +219,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/rss.xml'
     | '/uses'
+    | '/work-with-me'
     | '/api/contact'
     | '/ar/contact'
+    | '/ar/work-with-me'
     | '/blog/$slug'
     | '/contact/error'
     | '/contact/sent'
@@ -218,8 +240,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/rss.xml'
     | '/uses'
+    | '/work-with-me'
     | '/api/contact'
     | '/ar_/contact'
+    | '/ar_/work-with-me'
     | '/blog_/$slug'
     | '/contact_/error'
     | '/contact_/sent'
@@ -238,8 +262,10 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   UsesRoute: typeof UsesRoute
+  WorkWithMeRoute: typeof WorkWithMeRoute
   ApiContactRoute: typeof ApiContactRoute
   ArContactRoute: typeof ArContactRoute
+  ArWorkWithMeRoute: typeof ArWorkWithMeRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ContactErrorRoute: typeof ContactErrorRoute
   ContactSentRoute: typeof ContactSentRoute
@@ -295,6 +321,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work-with-me': {
+      id: '/work-with-me'
+      path: '/work-with-me'
+      fullPath: '/work-with-me'
+      preLoaderRoute: typeof WorkWithMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/contact': {
       id: '/api/contact'
       path: '/api/contact'
@@ -307,6 +340,13 @@ declare module '@tanstack/react-router' {
       path: '/ar/contact'
       fullPath: '/ar/contact'
       preLoaderRoute: typeof ArContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ar_/work-with-me': {
+      id: '/ar_/work-with-me'
+      path: '/ar/work-with-me'
+      fullPath: '/ar/work-with-me'
+      preLoaderRoute: typeof ArWorkWithMeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog_/$slug': {
@@ -382,8 +422,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   UsesRoute: UsesRoute,
+  WorkWithMeRoute: WorkWithMeRoute,
   ApiContactRoute: ApiContactRoute,
   ArContactRoute: ArContactRoute,
+  ArWorkWithMeRoute: ArWorkWithMeRoute,
   BlogSlugRoute: BlogSlugRoute,
   ContactErrorRoute: ContactErrorRoute,
   ContactSentRoute: ContactSentRoute,

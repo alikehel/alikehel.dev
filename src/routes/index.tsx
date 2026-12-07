@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Card } from "@/components/general/card";
 import { Skills } from "@/components/general/skills";
+import { HeroLinks } from "@/components/general/work-with-me";
 import SparklesText from "@/components/ui/sparkles-text";
 import { TypewriterEffect } from "@/components/ui/typewriter-effect";
 import { type Entry, resume } from "@/data/resume";
@@ -72,6 +73,7 @@ function Home() {
                         </SparklesText>
                     </div>
                     <p className="text-2xl text-pretty">{resume.description}</p>
+                    <HeroLinks lang="en" className="pt-3" />
                 </div>
                 {/* A fixed size: 156px wide next to the text, 223px on phones. Left to flex, the text next to it
                     squeezed it to a sliver on tablets. */}

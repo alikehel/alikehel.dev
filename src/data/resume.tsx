@@ -41,7 +41,7 @@ export const resume = {
         <strong key={"role"} className="font-bold text-[#4177BD]">
             Software Engineer
         </strong>,
-        ". I build web apps with TypeScript, and I love watching ",
+        ". I build websites and web apps for businesses, in Arabic and English. I love watching ",
         // Each picture stays on the same line as its word
         <span key={"anime"} className="whitespace-nowrap">
             <img

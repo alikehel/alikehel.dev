@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Card } from "@/components/general/card";
 import { Skills } from "@/components/general/skills";
+import { HeroLinks } from "@/components/general/work-with-me";
 import SparklesText from "@/components/ui/sparkles-text";
 import { TypewriterEffect } from "@/components/ui/typewriter-effect";
 import { resume } from "@/data/resume";
@@ -75,6 +76,7 @@ function ArabicHome() {
                         </SparklesText>
                     </div>
                     <p className="text-2xl leading-relaxed text-pretty">{resumeAr.description}</p>
+                    <HeroLinks lang="ar" className="pt-3" />
                 </div>
                 {/* A fixed size: 156px wide next to the text, 223px on phones */}
                 <div className="relative h-[170px] w-[223px] shrink-0 sm:w-[156px]">
