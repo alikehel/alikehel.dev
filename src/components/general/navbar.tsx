@@ -1,5 +1,5 @@
 import { useLocation } from "@tanstack/react-router";
-import { House, NotebookPen, Send, Wrench } from "lucide-react";
+import { Briefcase, House, NotebookPen, Send, Wrench } from "lucide-react";
 
 import { FloatingDock } from "@/components/ui/floating-dock";
 import { resume } from "@/data/resume";
@@ -11,6 +11,7 @@ const pages = [
     { title: "Home", href: "/", icon: <House className={iconClassName} /> },
     { title: "Blog", href: "/blog", icon: <NotebookPen className={iconClassName} /> },
     { title: "Uses", href: "/uses", icon: <Wrench className={iconClassName} /> },
+    { title: "Work with me", href: "/work-with-me", icon: <Briefcase className={iconClassName} /> },
     { title: "Contact", href: "/contact", icon: <Send className={iconClassName} /> },
 ];
 
@@ -25,13 +26,18 @@ const arabic: Record<string, string> = {
     Home: "الرئيسية",
     Blog: "المدونة",
     Uses: "أدواتي",
+    "Work with me": "لنعمل معًا",
     Contact: "تواصل معي",
     Email: "البريد",
     Resume: "السيرة الذاتية",
 };
 
 // Pages that have an Arabic version, which the Arabic pages link to instead
-const arabicHref: Record<string, string> = { "/": "/ar", "/contact": "/ar/contact" };
+const arabicHref: Record<string, string> = {
+    "/": "/ar",
+    "/work-with-me": "/ar/work-with-me",
+    "/contact": "/ar/contact",
+};
 
 export function Navbar() {
     const pathname = useLocation({ select: (location) => location.pathname });

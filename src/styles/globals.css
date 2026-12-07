@@ -163,8 +163,8 @@
         height: 1.125rem;
     }
 
-    /* Smaller icons on the narrowest phones, so the whole dock fits */
-    @media (max-width: 359px) {
+    /* Smaller icons on narrow phones, so the whole dock fits */
+    @media (max-width: 399px) {
         .dock-circle {
             width: 2rem;
             height: 2rem;
@@ -173,6 +173,18 @@
         .dock-icon {
             width: 1rem;
             height: 1rem;
+        }
+    }
+
+    @media (max-width: 359px) {
+        .dock-circle {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+
+        .dock-icon {
+            width: 0.875rem;
+            height: 0.875rem;
         }
     }
 
