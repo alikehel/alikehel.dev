@@ -74,8 +74,8 @@ const copy = {
                 about: "Arabic-first learning marketplace for students, parents and teachers in Palestine.",
                 problem:
                     "StudyGo needed the system behind its apps: accounts, payments, notifications and an admin dashboard, ready for the mobile apps another developer was building.",
-                did: "I designed and built the backend and web apps alone in four months: card payments with wallets and teacher payouts, live notifications, Google and Apple sign-in, an AI tutor and the admin dashboard. The web apps are Arabic first, right to left.",
-                result: "The backend and the admin dashboard were delivered in four months, and StudyGo's mobile apps, built by another developer, run on that backend.",
+                did: "I designed and built the backend and web apps alone in four months: card payments with wallets and teacher payouts, live notifications, Google and Apple sign-in, an AI tutor, the admin dashboard and the public website. The web apps are Arabic first, right to left.",
+                result: "The backend, the admin dashboard and the public website were delivered in four months, and StudyGo's mobile apps, built by another developer, run on that backend.",
             },
             {
                 slug: "talabatk",
@@ -152,8 +152,8 @@ const copy = {
                 about: "سوق تعليمي عربي أولًا يجمع الطلاب وأولياء الأمور والمعلمين في فلسطين.",
                 problem:
                     "احتاجت StudyGo إلى النظام الذي تعمل عليه تطبيقاتها: الحسابات والمدفوعات والإشعارات ولوحة تحكم للإدارة، جاهزًا لتطبيقات الجوال التي كان يبنيها مطوّر آخر.",
-                did: "صمّمت وبنيت النظام الخلفي وتطبيقات الويب وحدي في أربعة أشهر: الدفع بالبطاقات مع المحافظ ومستحقات المعلمين، وإشعارات فورية، وتسجيل الدخول بحسابات Google وApple، ومعلّم بالذكاء الاصطناعي، ولوحة تحكم للإدارة. وتطبيقات الويب بالعربية أولًا ومن اليمين إلى اليسار.",
-                result: "سلّمت النظام الخلفي ولوحة التحكم في أربعة أشهر، وعليه تعمل تطبيقات الجوال الخاصة بـ StudyGo، التي بناها مطوّر آخر.",
+                did: "صمّمت وبنيت النظام الخلفي وتطبيقات الويب وحدي في أربعة أشهر: الدفع بالبطاقات مع المحافظ ومستحقات المعلمين، وإشعارات فورية، وتسجيل الدخول بحسابات Google وApple، ومعلّم بالذكاء الاصطناعي، ولوحة تحكم للإدارة، والموقع العام. وتطبيقات الويب بالعربية أولًا ومن اليمين إلى اليسار.",
+                result: "سلّمت النظام الخلفي ولوحة التحكم والموقع العام في أربعة أشهر، وعلى هذا النظام الخلفي تعمل تطبيقات الجوال الخاصة بـ StudyGo، التي بناها مطوّر آخر.",
             },
             {
                 slug: "talabatk",
