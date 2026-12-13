@@ -357,6 +357,24 @@ export const resume = {
             technologies: ["TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "Firebase", "Swagger", "Docker"],
             links: [{ label: "Code on GitHub", href: "https://github.com/alikehel/delivery-company-api" }],
         },
+        {
+            slug: "k2d",
+            title: "Portainer k2d",
+            subtitle: "Software Engineer",
+            logoUrl: "/work/k2d.webp",
+            start: "Oct 2023",
+            type: "Contract",
+            location: "Remote",
+            summary:
+                "The website of k2d, a Portainer tool that let small industrial devices be managed as if they ran Kubernetes.",
+            highlights: [
+                "Built the product's website in about a week, with a second developer helping on the dark mode: a React home page for phones and desktops, in light and dark mode, and a blog written in plain Markdown files.",
+                "Set up search across the site with Algolia, in a pull request to Portainer's public repository.",
+                "Portainer then added its own text, pictures and videos, and the site ran for about two years. k2d has since been retired in favor of KubeSolo.",
+            ],
+            technologies: ["JavaScript", "React.js", "Docusaurus", "Material UI", "Algolia"],
+            links: [{ label: "Code on GitHub", href: "https://github.com/portainer/k2d.io" }],
+        },
     ],
     /** Same set and order as the resume */
     projects: [

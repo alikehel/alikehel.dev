@@ -71,6 +71,10 @@ export const resumeAr = {
             subtitle: "مهندس برمجيات",
             summary: "منصة شحن وتوصيل طرود لشركة لوجستيات في العراق، بفروع وسائقين.",
         },
+        k2d: {
+            subtitle: "مهندس برمجيات",
+            summary: "موقع k2d، وهي أداة من Portainer كانت تتيح إدارة أجهزة صناعية صغيرة كأنها تعمل بـ Kubernetes.",
+        },
         "alikehel-dev": {
             summary:
                 "هذا الموقع: TanStack Start على Cloudflare Workers، بصفحات جاهزة مسبقًا بلا حزمة JavaScript، وتقييم 100 في Lighthouse.",
