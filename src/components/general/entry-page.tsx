@@ -1,10 +1,10 @@
 import { Fragment } from "react";
 
-import { ArrowRight, ArrowUpRight, Award, FileText, Globe, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, FileText, Globe, Play, X } from "lucide-react";
 
 import { Page } from "@/components/general/page";
 import { Icons } from "@/components/icons";
-import type { EntryLink } from "@/data/resume";
+import type { EntryDemo, EntryLink } from "@/data/resume";
 import { type Section, dateLabel, getEntry, sections, technologyLogo } from "@/lib/entries";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +26,57 @@ function linkKind(link: EntryLink) {
     // When the label already names the service ("Code on GitHub"), show the address instead
     const detail = link.label.includes(service.name) ? (host + url.pathname).replace(/\/$/, "") : service.name;
     return { Icon: service.Icon, detail };
+}
+
+// A silent clip. Its poster is a button that opens it large, over the page, with no JavaScript here. The player is a
+// page of its own in a lazy frame, so nothing but the poster loads before that.
+function Demo({ demo, first, large }: { demo: EntryDemo; first: boolean; large: boolean }) {
+    const id = `demo-${demo.src.split("/").pop()}`;
+    return (
+        <li className={cn("flex flex-col gap-3", large && "sm:col-span-2")}>
+            <div className="demo">
+                <img
+                    src={`${demo.src}.webp`}
+                    srcSet={`${demo.src}.720.webp 720w, ${demo.src}.webp 1440w`}
+                    sizes={`(min-width: ${large ? "48rem) 45rem" : "40rem) 22rem"}, calc(100vw - 3rem)`}
+                    alt=""
+                    width={1440}
+                    height={810}
+                    decoding="async"
+                    {...(first ? { fetchPriority: "high" } : { loading: "lazy" })}
+                />
+                <button type="button" popoverTarget={id} className="demo-play" aria-label={`Play: ${demo.title}`} />
+                {/* Only for browsers without popovers: opens the file itself */}
+                <a
+                    href={`https://bucket.alikehel.dev${demo.src}.mp4`}
+                    className="demo-play"
+                    aria-label={`Play: ${demo.title}`}
+                />
+            </div>
+            <div className="flex flex-col">
+                <h3 className="font-semibold text-white">{demo.title}</h3>
+                <p className="text-sm text-pretty text-neutral-400">{demo.caption}</p>
+            </div>
+            <div
+                id={id}
+                popover="auto"
+                role="dialog"
+                aria-label={demo.title}
+                className="demo-player"
+                style={{ backgroundImage: `url("${demo.src}.webp")` }}
+            >
+                <iframe
+                    src={`${demo.src}.html`}
+                    title={demo.title}
+                    loading="lazy"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                />
+                <button type="button" popoverTarget={id} popoverTargetAction="hide" aria-label="Close">
+                    <X aria-hidden="true" className="h-5 w-5" />
+                </button>
+            </div>
+        </li>
+    );
 }
 
 // The page of one job, client, project or school: what it is, what I did there, the stack and the links.
@@ -54,6 +105,22 @@ export function EntryPage({ section, slug }: { section: Section; slug: string })
                 </p>
             }
         >
+            {entry.demos && (
+                <section className="flex flex-col gap-6">
+                    <h2 className="text-2xl font-bold">Demos</h2>
+                    <ul className="grid gap-x-4 gap-y-8 sm:grid-cols-2">
+                        {entry.demos.map((demo, index, { length }) => (
+                            <Demo
+                                key={demo.src}
+                                demo={demo}
+                                first={index === 0}
+                                // An even number would leave the last one alone in its row
+                                large={index === 0 || (length % 2 === 0 && index === length - 1)}
+                            />
+                        ))}
+                    </ul>
+                </section>
+            )}
             {entry.highlights.length > 0 && (
                 <section className="flex flex-col gap-6">
                     <h2 className="text-2xl font-bold">Highlights</h2>

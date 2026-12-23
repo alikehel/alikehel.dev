@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="robots" content="noindex" />
+        <title>Api docs</title>
+        <style>
+            html,
+            body {
+                height: 100%;
+                margin: 0;
+            }
+            video {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <video autoplay muted playsinline controls poster="api-docs.en.webp">
+            <source
+                src="https://bucket.alikehel.dev/demos/cloud-education/api-docs.en.av1.mp4"
+                type='video/mp4; codecs="av01.0.09M.10"'
+            />
+            <source src="https://bucket.alikehel.dev/demos/cloud-education/api-docs.en.mp4" type="video/mp4" />
+        </video>
+        <script>
+            // Inside a popover: starts over each time it opens, stops when it closes, and Esc closes it from here too
+            const video = document.querySelector("video");
+            const popover = frameElement?.closest("[popover]");
+            popover?.addEventListener("beforetoggle", ({ newState }) => {
+                if (newState === "closed") return video.pause();
+                video.currentTime = 0;
+                video.play();
+            });
+            addEventListener("keydown", ({ key }) => key === "Escape" && popover?.hidePopover());
+        </script>
+    </body>
+</html>

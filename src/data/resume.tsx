@@ -6,6 +6,15 @@ export interface EntryLink {
     href: string;
 }
 
+/** A short silent video of the work, recorded from a copy running on my machine */
+export interface EntryDemo {
+    /** Path without the ending. The posters and the player's page are here, the videos under the same path on R2 */
+    src: string;
+    title: string;
+    /** One line on what it shows */
+    caption: string;
+}
+
 /** A job, client, project or school. Each one has a card on the home page and its own page. */
 export interface Entry {
     /** URL segment of its page, e.g. "talabatk" */
@@ -27,6 +36,8 @@ export interface Entry {
     highlights: string[];
     technologies: string[];
     links: EntryLink[];
+    /** Shown on the entry's page, the first one large */
+    demos?: EntryDemo[];
 }
 
 export const resume = {
@@ -217,6 +228,28 @@ export const resume = {
                 "DigitalOcean",
             ],
             links: [{ label: "talabatk.top", href: "https://talabatk.top" }],
+            demos: [
+                {
+                    src: "/demos/talabatk/first-look.en",
+                    title: "First look",
+                    caption: "The landing page, from the app on a phone to the cities it serves.",
+                },
+                {
+                    src: "/demos/talabatk/live-orders.en",
+                    title: "Live orders",
+                    caption: "An order comes in, gets a driver and goes out. The people in it are made up.",
+                },
+                {
+                    src: "/demos/talabatk/drivers-map.en",
+                    title: "Drivers on the map",
+                    caption: "Where each driver is, and the order they carry. Made-up drivers, sped up.",
+                },
+                {
+                    src: "/demos/talabatk/menu-from-a-photo.en",
+                    title: "A menu from a photo",
+                    caption: "A photo of a paper menu becomes products, once a person has checked them.",
+                },
+            ],
         },
         {
             slug: "etqan-cnc",
@@ -237,6 +270,33 @@ export const resume = {
             ],
             technologies: ["TypeScript", "React.js", "TanStack", "Cloudflare Workers", "Playwright"],
             links: [{ label: "etqancnc.com", href: "https://etqancnc.com/en/" }],
+            demos: [
+                {
+                    src: "/demos/etqan/first-look.en",
+                    title: "First look",
+                    caption: "The home page, cut out of a sheet of steel by a laser.",
+                },
+                {
+                    src: "/demos/etqan/six-machines.en",
+                    title: "Six machines",
+                    caption: "A page for each one, bent the way a press brake bends metal.",
+                },
+                {
+                    src: "/demos/etqan/languages.en",
+                    title: "Three languages",
+                    caption: "The whole page turns around between Arabic and English.",
+                },
+                {
+                    src: "/demos/etqan/at-work.en",
+                    title: "Machines at work",
+                    caption: "The videos page: laser marking, cutting and welding.",
+                },
+                {
+                    src: "/demos/etqan/one-tap.en",
+                    title: "One tap to WhatsApp",
+                    caption: "Every machine opens a chat with the question already written.",
+                },
+            ],
         },
         {
             slug: "studygo",
@@ -271,6 +331,28 @@ export const resume = {
                 "Firebase",
             ],
             links: [{ label: "studygo.info", href: "https://studygo.info" }],
+            demos: [
+                {
+                    src: "/demos/studygo/first-look.en",
+                    title: "First look",
+                    caption: "The Arabic home page, top to bottom.",
+                },
+                {
+                    src: "/demos/studygo/find-a-teacher.en",
+                    title: "Find a teacher",
+                    caption: "Filter by subject, open a profile, and ask for a lesson.",
+                },
+                {
+                    src: "/demos/studygo/timed-exam.en",
+                    title: "A timed exam",
+                    caption: "The server keeps the time and saves every answer, then explains the mistakes.",
+                },
+                {
+                    src: "/demos/studygo/paying-teachers.en",
+                    title: "Paying teachers",
+                    caption: "What each teacher is owed, and recording a payout. All the numbers are made up.",
+                },
+            ],
         },
         {
             slug: "ejaza",
@@ -303,6 +385,23 @@ export const resume = {
                 "Railway",
             ],
             links: [],
+            demos: [
+                {
+                    src: "/demos/ejaza/live-docs.en",
+                    title: "Live API docs",
+                    caption: "The docs come from the routes themselves, and every request can be sent from the page.",
+                },
+                {
+                    src: "/demos/ejaza/checked-input.en",
+                    title: "Checked input",
+                    caption: "A wrong city is turned away with the reason, and the right one goes through.",
+                },
+                {
+                    src: "/demos/ejaza/first-look.en",
+                    title: "Signing up",
+                    caption: "The teacher app's sign-up form, built by the team on the same API.",
+                },
+            ],
         },
         {
             slug: "naslook",
@@ -334,6 +433,23 @@ export const resume = {
                 "Mantine",
             ],
             links: [],
+            demos: [
+                {
+                    src: "/demos/naslook/first-look.en",
+                    title: "First look",
+                    caption: "The landing page in Arabic and English, light and dark.",
+                },
+                {
+                    src: "/demos/naslook/manage-users.en",
+                    title: "Managing users",
+                    caption: "Filter the list, edit a user, and see the change. Everyone in it is made up.",
+                },
+                {
+                    src: "/demos/naslook/wallet.en",
+                    title: "The wallet",
+                    caption: "A transfer through the API, and its record in the admin's log.",
+                },
+            ],
         },
         {
             slug: "al-barq",
@@ -356,6 +472,23 @@ export const resume = {
             ],
             technologies: ["TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "Firebase", "Swagger", "Docker"],
             links: [{ label: "Code on GitHub", href: "https://github.com/alikehel/delivery-company-api" }],
+            demos: [
+                {
+                    src: "/demos/al-barq/orders.en",
+                    title: "Orders",
+                    caption: "From the statistics to one governorate's orders, with made-up data.",
+                },
+                {
+                    src: "/demos/al-barq/order-history.en",
+                    title: "An order's history",
+                    caption: "Every change to an order: who made it, and when.",
+                },
+                {
+                    src: "/demos/al-barq/arabic-reports.en",
+                    title: "Arabic reports",
+                    caption: "One press, and the server draws a client's statement as a PDF.",
+                },
+            ],
         },
         {
             slug: "k2d",
@@ -374,6 +507,18 @@ export const resume = {
             ],
             technologies: ["JavaScript", "React.js", "Docusaurus", "Material UI", "Algolia"],
             links: [{ label: "Code on GitHub", href: "https://github.com/portainer/k2d.io" }],
+            demos: [
+                {
+                    src: "/demos/k2d/light-and-dark.en",
+                    title: "Light and dark",
+                    caption: "The home page, before and after one press.",
+                },
+                {
+                    src: "/demos/k2d/on-a-phone.en",
+                    title: "On a phone",
+                    caption: "The menu, the blog and a post.",
+                },
+            ],
         },
     ],
     /** Same set and order as the resume */
@@ -404,6 +549,23 @@ export const resume = {
                 "Cloudflare Workers",
             ],
             links: [{ label: "Code on GitHub", href: "https://github.com/alikehel/alikehel.dev" }],
+            demos: [
+                {
+                    src: "/demos/alikehel-dev/first-look.en",
+                    title: "First look",
+                    caption: "The home page, from the name typing itself in to the stars behind the page.",
+                },
+                {
+                    src: "/demos/alikehel-dev/into-a-project.en",
+                    title: "Into a project",
+                    caption: "A card grows into its own page, and shrinks back.",
+                },
+                {
+                    src: "/demos/alikehel-dev/no-javascript.en",
+                    title: "No JavaScript",
+                    caption: "A project page on a phone, its Lighthouse scores and its zero script files.",
+                },
+            ],
         },
         {
             slug: "active-courses",
@@ -422,6 +584,23 @@ export const resume = {
             links: [
                 { label: "activecourses.pages.dev", href: "https://activecourses.pages.dev" },
                 { label: "Code on GitHub", href: "https://github.com/alikehel/activecourses" },
+            ],
+            demos: [
+                {
+                    src: "/demos/active-courses/mind-map.en",
+                    title: "The mind map",
+                    caption: "The whole community in one map, opened branch by branch.",
+                },
+                {
+                    src: "/demos/active-courses/find-a-course.en",
+                    title: "Find a course",
+                    caption: "From the list of subjects to one course and where to take it.",
+                },
+                {
+                    src: "/demos/active-courses/on-a-phone.en",
+                    title: "On a phone",
+                    caption: "The menu and the guide to the community's roles.",
+                },
             ],
         },
         {
@@ -460,6 +639,23 @@ export const resume = {
                     href: "https://youtube.com/playlist?list=PLzrcxuCFsyhCcLVWrTsY1RooZffVfrVHj",
                 },
             ],
+            demos: [
+                {
+                    src: "/demos/cloud-education/exam-to-leaderboard.en",
+                    title: "From an exam to the leaderboard",
+                    caption: "A timed exam takes a made-up student from third place to first.",
+                },
+                {
+                    src: "/demos/cloud-education/courses.en",
+                    title: "Courses",
+                    caption: "A course, a lesson and its comments, in the React app a teammate built on the API.",
+                },
+                {
+                    src: "/demos/cloud-education/api-docs.en",
+                    title: "API docs",
+                    caption: "Sending a request from the Swagger page, and reading the answer.",
+                },
+            ],
         },
         {
             slug: "disworse",
@@ -484,6 +680,18 @@ export const resume = {
                 "Turborepo",
             ],
             links: [{ label: "Code on GitHub", href: "https://github.com/activecourses/disworse" }],
+            demos: [
+                {
+                    src: "/demos/disworse/first-look.en",
+                    title: "First look",
+                    caption: "Servers, a chat and a reaction. The friends and messages are made up.",
+                },
+                {
+                    src: "/demos/disworse/on-a-phone.en",
+                    title: "On a phone",
+                    caption: "The lists slide away when a chat opens, and come back with one tap.",
+                },
+            ],
         },
     ],
     education: [

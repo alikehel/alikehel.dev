@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # Local editor/agent tooling
 .claude
+
+# Demo videos, served from R2
+/public/demos/**/*.mp4
