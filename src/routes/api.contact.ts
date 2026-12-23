@@ -14,6 +14,9 @@ function field(form: FormData, name: string, maxLength: number) {
     return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+// Advertising sent through contact forms ends with a link to opt out of it. People asking for work don't write one.
+const isAdvertising = (message: string) => /https?:\/\/\S*(unsubscribe|opt-?out)/i.test(message);
+
 // Used in email headers, which can't contain line breaks
 const singleLine = (text: string) => text.replace(/[\r\n]+/g, " ");
 
@@ -37,6 +40,10 @@ export const Route = createFileRoute("/api/contact")({
                 const contact = singleLine(field(form, "contact", 200));
                 const message = field(form, "message", 5000);
                 if (!name || !contact || !message) return redirect("error");
+                if (isAdvertising(message)) return redirect("sent");
+                // Set by the form's script once someone types in it. Bots that post the form without a browser don't
+                // have it. Someone with JavaScript turned off gets the error page, which has my email address.
+                if (!field(form, "typed", 1)) return redirect("error");
                 // Both optional: what they need (one of the form's choices) and a rough budget
                 const need = needLabel(field(form, "need", 20));
                 const budget = singleLine(field(form, "budget", 100));

@@ -174,12 +174,16 @@ const directLinkClassName = "link inline-flex items-center gap-1.5 [--link-base:
 
 // The only JavaScript the site adds itself, a few lines inlined after the form. While a message is on its way, the
 // button shows that it's sending, and a second click doesn't send it twice. Coming back with the back button restores
-// the page as it was left, so the button starts over then. Without the script the form works the same, just with no
-// sign that it's sending. CSS alone can't tell: Safari doesn't focus a clicked button, and on iPhones a tapped button
-// doesn't match :active.
+// the page as it was left, so the button starts over then. CSS alone can't tell: Safari doesn't focus a clicked button,
+// and on iPhones a tapped button doesn't match :active.
+// It also marks the form once someone types in it (or a browser fills it in for them), which keeps out most bots: the
+// endpoint turns away forms without the mark.
 const sendingScript = `{
 const form = document.getElementById("contact-form");
 const button = form.querySelector("button");
+form.addEventListener("input", (event) => {
+    if (event.isTrusted) form.elements.typed.value = "1";
+});
 form.addEventListener("submit", (event) => {
     if ("sending" in button.dataset) return event.preventDefault();
     button.dataset.sending = "";
@@ -219,6 +223,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
                     className="flex flex-col gap-5 rounded-2xl bg-neutral-900/70 p-5 ring-1 ring-neutral-800 sm:p-6"
                 >
                     <input type="hidden" name="lang" value={lang} />
+                    <input type="hidden" name="typed" />
                     {/* A trap for bots, which fill in every field. People never see it. */}
                     <div hidden aria-hidden="true">
                         <label>
